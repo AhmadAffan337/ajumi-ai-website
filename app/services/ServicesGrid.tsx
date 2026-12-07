@@ -130,7 +130,7 @@ const services = [
 
 export function ServicesGrid() {
   return (
-    <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+    <section className="container-page pb-32">
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {services.map((s, i) => (
           <motion.div
@@ -159,7 +159,7 @@ export function ServicesGrid() {
 
                 {/* Top Row: Number & Hover Link Circle */}
                 <div className="relative z-10 flex items-center justify-between mb-8">
-                  <span className="font-mono text-xs uppercase tracking-widest text-white/40">{s.n}</span>
+                  <span className="tabular-nums text-xs uppercase tracking-widest text-white/40">{s.n}</span>
                   <span className="w-10 h-10 rounded-full bg-white/5 backdrop-blur border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500">
                     <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform duration-500" />
                   </span>
@@ -171,7 +171,7 @@ export function ServicesGrid() {
                     <h3 className="font-display text-2xl md:text-3xl leading-snug group-hover:text-ember transition-colors duration-300">
                       {s.t}
                     </h3>
-                    <p className="mt-4 text-white/50 text-sm leading-relaxed min-h-[4.5rem]">
+                    <p className="mt-4 text-white/50 text-sm leading-relaxed min-h-[4.5rem] text-justify hyphens-auto">
                       {s.d}
                     </p>
                   </div>

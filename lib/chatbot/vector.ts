@@ -6,14 +6,18 @@ export function dot(a: readonly number[], b: readonly number[]): number {
   return sum;
 }
 
-/** Brute-force top-k. Fine up to ~10k chunks; beyond that move to a vector DB. */
+/**
+ * Brute-force top-k. Fine up to ~10k chunks; beyond that move to a vector DB.
+ * With several query vectors (rephrasings of one question), an item scores its best match.
+ */
 export function topK<T extends { vector: readonly number[] }>(
-  query: readonly number[],
+  query: readonly number[] | readonly (readonly number[])[],
   items: readonly T[],
   k: number
 ): { item: T; score: number }[] {
+  const queries = (Array.isArray(query[0]) ? query : [query]) as readonly (readonly number[])[];
   return items
-    .map((item) => ({ item, score: dot(query, item.vector) }))
+    .map((item) => ({ item, score: Math.max(...queries.map((q) => dot(q, item.vector))) }))
     .sort((a, b) => b.score - a.score)
     .slice(0, k);
 }

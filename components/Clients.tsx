@@ -13,8 +13,8 @@ const partners = [
 
 export function Clients() {
   return (
-    <section className="border-b border-white/5 bg-[#050505] py-20 px-8 md:px-14">
-      <div className="max-w-[1500px] mx-auto">
+    <section className="border-b border-white/5 bg-[#050505] py-20">
+      <div className="container-page">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

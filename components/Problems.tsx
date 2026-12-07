@@ -11,7 +11,7 @@ const problems = [
 
 export function Problems() {
   return (
-    <section id="problems" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto">
+    <section id="problems" className="relative py-20 md:py-24 container-page">
       <div className="text-center max-w-3xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}

@@ -41,3 +41,17 @@ export function parseEvent(line: string): ChatEvent | null {
     return null;
   }
 }
+
+/**
+ * The widget shows plain text, but models sometimes add markdown anyway.
+ * Strips bold/italic markers and headings; keeps "- " bullets. Safe on partial (streaming) text.
+ */
+export function toPlainText(text: string): string {
+  return text
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\*\*([^*\n]+)\*\*/g, "$1")
+    .replace(/__([^_\n]+)__/g, "$1")
+    .replace(/^(\s*)[*•]\s+/gm, "$1- ")
+    .replace(/\[([^\]\n]+)\]\((?:https?:\/\/|\/)[^)\s]*\)/g, "$1")
+    .replace(/[ \t]+$/gm, "");
+}

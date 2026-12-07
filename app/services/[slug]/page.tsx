@@ -30,11 +30,11 @@ type ServiceDetail = {
 
 const details: Record<string, ServiceDetail> = {
  "new-york-seo-services": {
-    "title": "Results-Driven SEO Services Across the US",
+    "title": "Results-Driven SEO Services Across the Globe",
     "eyebrow": "01 SEO SERVICES",
-    "intro": "Get discovered by customers actively searching for your products and services across the US. We help businesses improve visibility in Google Search, Google Maps, and local search results. Ajumi AI provides SEO services that US businesses rely on to improve Google rankings, attract qualified local traffic, and generate more leads through customized SEO strategies designed for long-term growth.",
-    "overviewHeading": "Custom SEO Solutions Built for Long-Term Growth Across the US",
-    "overviewText": "Ranking on Google across the US requires more than adding keywords to your website. Our team develops customized SEO strategies based on your industry, local competition, and customer search intent. Whether you need Local SEO Services across the US, technical optimization, content improvements, or authority building, we align every campaign with your business goals. At Ajumi AI, we provide Custom Website SEO Services by optimizing website architecture, improving page speed and Core Web Vitals, strengthening on-page SEO, building high-quality backlinks, and increasing local search visibility to drive qualified traffic and long-term organic growth.",
+    "intro": "Get discovered by customers actively searching for your products and services across the globe. We help businesses improve visibility in Google Search, Google Maps, and local search results. Ajumi AI provides SEO services that US businesses rely on to improve Google rankings, attract qualified local traffic, and generate more leads through customized SEO strategies designed for long-term growth.",
+    "overviewHeading": "Custom SEO Solutions Built for Long-Term Growth Across the Globe",
+    "overviewText": "Ranking on Google across the globe requires more than adding keywords to your website. Our team develops customized SEO strategies based on your industry, local competition, and customer search intent. Whether you need Local SEO Services across the globe, technical optimization, content improvements, or authority building, we align every campaign with your business goals. At Ajumi AI, we provide Custom Website SEO Services by optimizing website architecture, improving page speed and Core Web Vitals, strengthening on-page SEO, building high-quality backlinks, and increasing local search visibility to drive qualified traffic and long-term organic growth.",
     "what": [
       "Develop customized SEO strategies for US businesses",
       "Conduct local keyword research based on local search intent",
@@ -50,11 +50,11 @@ const details: Record<string, ServiceDetail> = {
     "deliverables": [
       {
         "title": "Local SEO Services",
-        "desc": "Improve your local search visibility with Local SEO Services designed to optimize your Google Business Profile, local citations, location pages, maps rankings, and city and neighborhood searches. We help customers across the US find your business when they're ready to buy."
+        "desc": "Improve your local search visibility with Local SEO Services designed to optimize your Google Business Profile, local citations, location pages, maps rankings, and city and neighborhood searches. We help customers across the globe find your business when they're ready to buy."
       },
       {
         "title": "Custom Website SEO Services",
-        "desc": "Our Custom Website SEO Services are tailored to your industry, website structure, and competitive landscape throughout the US. We optimize technical SEO, website content, internal linking, and user experience to improve rankings and increase qualified organic traffic."
+        "desc": "Our Custom Website SEO Services are tailored to your industry, website structure, and competitive landscape across the globe. We optimize technical SEO, website content, internal linking, and user experience to improve rankings and increase qualified organic traffic."
       },
       {
         "title": "On-Page SEO Services",
@@ -62,7 +62,7 @@ const details: Record<string, ServiceDetail> = {
       },
       {
         "title": "Off-Page SEO Services",
-        "desc": "Our Off-Page SEO services improve your website authority through ethical backlink building, digital PR, local citations, brand mentions, trusted industry references, and local citations that strengthen your search visibility across the US."
+        "desc": "Our Off-Page SEO services improve your website authority through ethical backlink building, digital PR, local citations, brand mentions, trusted industry references, and local citations that strengthen your search visibility across the globe."
       }
     ],
     "kpis": [
@@ -90,12 +90,12 @@ const details: Record<string, ServiceDetail> = {
     },
     "faqs": [
       {
-        "q": "What are SEO services across the US?",
-        "a": "SEO Services helps businesses improve their visibility in Google Search by optimizing website content, technical SEO, technical performance, local SEO, and authority signals. The goal is to attract more qualified customers searching for products or services throughout the US."
+        "q": "What are SEO services across the globe?",
+        "a": "SEO Services helps businesses improve their visibility in Google Search by optimizing website content, technical SEO, technical performance, local SEO, and authority signals. The goal is to attract more qualified customers searching for products or services across the globe."
       },
       {
-        "q": "What are local SEO services across the US?",
-        "a": "Local SEO services across the US focus on improving your visibility in Google Maps and local search results through Google Business Profile optimization, local citations, location pages, and reputation management, helping nearby customers find your business."
+        "q": "What are local SEO services across the globe?",
+        "a": "Local SEO services across the globe focus on improving your visibility in Google Maps and local search results through Google Business Profile optimization, local citations, location pages, and reputation management, helping nearby customers find your business."
       },
       {
         "q": "How can I find reliable SEO services near me?",
@@ -113,7 +113,7 @@ const details: Record<string, ServiceDetail> = {
     "strategicApproach": [
       {
         "title": "Local SEO Strategies That Drive Visibility",
-        "desc": "Our Local SEO Services across the US help your business appear in Google Search and Maps when nearby customers are looking for your products or services. We optimize your Google Business Profile, local citations, NAP consistency, location pages, and location-specific keywords to improve rankings and drive more qualified local leads."
+        "desc": "Our Local SEO Services across the globe help your business appear in Google Search and Maps when nearby customers are looking for your products or services. We optimize your Google Business Profile, local citations, NAP consistency, location pages, and location-specific keywords to improve rankings and drive more qualified local leads."
       },
       {
         "title": "Custom Website SEO Services",
@@ -137,7 +137,7 @@ const details: Record<string, ServiceDetail> = {
       {
         "n": "02",
         "t": "Strategy & Optimization Plan",
-        "d": "Our SEO specialists create a customized roadmap based on your industry, customer search behavior, and business goals throughout the US."
+        "d": "Our SEO specialists create a customized roadmap based on your industry, customer search behavior, and business goals across the globe."
       },
       {
         "n": "03",
@@ -165,7 +165,10 @@ const details: Record<string, ServiceDetail> = {
       "Education",
       "SaaS Companies",
       "Professional Services",
-      "E-commerce Businesses"
+      "E-commerce Businesses",
+      "Yachting & Marine",
+      "Aviation",
+      "Manufacturing"
     ],
     "locations": [
       "Northeast",
@@ -257,7 +260,7 @@ const details: Record<string, ServiceDetail> = {
     },
     "faqs": [
       {
-        "q": "What are social media marketing services across the US?",
+        "q": "What are social media marketing services across the globe?",
         "a": "Social Media Marketing Services helps businesses improve their online presence, engage customers, and generate leads through platforms like Facebook, Instagram, LinkedIn, TikTok, YouTube, X (Twitter), and Pinterest. These services include strategy development, content creation, social media management, advertising, and performance optimization."
       },
       {
@@ -340,7 +343,10 @@ const details: Record<string, ServiceDetail> = {
       "Education",
       "SaaS Companies",
       "Professional Services",
-      "E-commerce Businesses"
+      "E-commerce Businesses",
+      "Yachting & Marine",
+      "Aviation",
+      "Manufacturing"
     ],
     "locations": [
       "Northeast",
@@ -363,9 +369,9 @@ const details: Record<string, ServiceDetail> = {
   "new-york-paid-ads-services": {
       "title": "Performance-Driven Paid Advertising Services in NY",
     "eyebrow": "03 PAID ADVERTISING",
-    "intro": "US businesses face rising ad costs, intense competition, and wasted budgets from campaigns that fail to reach the right customers. Ajumi AI provides paid advertising services across the US that improve targeting, reduce wasted spend, and connect businesses with high-intent customers through Google Ads, Meta Ads, LinkedIn Ads, YouTube Ads, and more.",
-    "overviewHeading": "Performance-Focused Paid Advertising Campaigns Built Around Your Goals Across the US",
-    "overviewText": "Every business has different customers, competition levels, and growth goals. Our PPC (Pay-Per-Click) Advertising Services across the US are customized to generate qualified leads, increase sales, improve brand visibility, and maximize your advertising investment. Ajumi AI develops targeted advertising strategies for US businesses using audience research, conversion tracking, and continuous optimization. From Google Ads Management Services to Display Advertising Services and Remarketing & Retargeting Services, we help companies improve campaign performance, lower acquisition costs, and create measurable customer acquisition strategies.",
+    "intro": "US businesses face rising ad costs, intense competition, and wasted budgets from campaigns that fail to reach the right customers. Ajumi AI provides paid advertising services across the globe that improve targeting, reduce wasted spend, and connect businesses with high-intent customers through Google Ads, Meta Ads, LinkedIn Ads, YouTube Ads, and more.",
+    "overviewHeading": "Performance-Focused Paid Advertising Campaigns Built Around Your Goals Across the Globe",
+    "overviewText": "Every business has different customers, competition levels, and growth goals. Our PPC (Pay-Per-Click) Advertising Services across the globe are customized to generate qualified leads, increase sales, improve brand visibility, and maximize your advertising investment. Ajumi AI develops targeted advertising strategies for US businesses using audience research, conversion tracking, and continuous optimization. From Google Ads Management Services to Display Advertising Services and Remarketing & Retargeting Services, we help companies improve campaign performance, lower acquisition costs, and create measurable customer acquisition strategies.",
     "what": [
       "Create and manage PPC campaigns focused on qualified traffic and conversions",
       "Develop Google Ads campaigns for lead generation and customer acquisition",
@@ -428,19 +434,19 @@ const details: Record<string, ServiceDetail> = {
     },
     "faqs": [
       {
-        "q": "What are paid advertising services across the US?",
-        "a": "Paid advertising services across the US are digital marketing solutions that help businesses reach targeted customers through paid campaigns across search engines, social media platforms, and display networks. These services include PPC advertising, Google Ads, Meta Ads, LinkedIn Ads, YouTube Ads, and remarketing campaigns designed to generate measurable business results."
+        "q": "What are paid advertising services across the globe?",
+        "a": "Paid advertising services across the globe are digital marketing solutions that help businesses reach targeted customers through paid campaigns across search engines, social media platforms, and display networks. These services include PPC advertising, Google Ads, Meta Ads, LinkedIn Ads, YouTube Ads, and remarketing campaigns designed to generate measurable business results."
       },
       {
-        "q": "How do PPC (Pay-Per-Click) advertising services across the US work?",
-        "a": "PPC (Pay-Per-Click) Advertising Services across the US allow businesses to display targeted ads and pay when users interact with them. Campaign success depends on keyword research, audience targeting, conversion tracking, ad testing, and continuous optimization to improve advertising performance."
+        "q": "How do PPC (Pay-Per-Click) advertising services across the globe work?",
+        "a": "PPC (Pay-Per-Click) Advertising Services across the globe allow businesses to display targeted ads and pay when users interact with them. Campaign success depends on keyword research, audience targeting, conversion tracking, ad testing, and continuous optimization to improve advertising performance."
       },
       {
         "q": "Do you provide e-commerce PPC services?",
         "a": "Yes. Our E-commerce PPC Services help US online stores increase product visibility, attract high-intent shoppers, optimize shopping campaigns, and improve sales performance through data-driven advertising strategies."
       },
       {
-        "q": "Can you help with local PPC advertising services across the US?",
+        "q": "Can you help with local PPC advertising services across the globe?",
         "a": "Yes. Our Local PPC Advertising Services helps businesses reach nearby customers through location-based targeting, local search campaigns, and optimized advertisements that drive calls, visits, and customer inquiries."
       },
       {
@@ -511,7 +517,10 @@ const details: Record<string, ServiceDetail> = {
       "Education",
       "SaaS Companies",
       "Professional Services",
-      "E-commerce Businesses"
+      "E-commerce Businesses",
+      "Yachting & Marine",
+      "Aviation",
+      "Manufacturing"
     ],
     "locations": [
       "Northeast",
@@ -643,7 +652,7 @@ const details: Record<string, ServiceDetail> = {
       },
       {
         "title": "Secure & Reliable CRM Management",
-        "desc": "Keep your customer data protected with secure CRM configurations, controlled access, reliable integrations, and ongoing system monitoring. Our CRM Management Services across the US ensure your CRM remains optimized, secure, and aligned with your long-term business objectives."
+        "desc": "Keep your customer data protected with secure CRM configurations, controlled access, reliable integrations, and ongoing system monitoring. Our CRM Management Services across the globe ensure your CRM remains optimized, secure, and aligned with your long-term business objectives."
       }
     ],
     "process": [
@@ -683,7 +692,10 @@ const details: Record<string, ServiceDetail> = {
       "Education",
       "SaaS Companies",
       "Professional Services",
-      "E-commerce Businesses"
+      "E-commerce Businesses",
+      "Yachting & Marine",
+      "Aviation",
+      "Manufacturing"
     ],
     "locations": [
       "Northeast",
@@ -704,11 +716,11 @@ const details: Record<string, ServiceDetail> = {
     "tone": "linear-gradient(135deg,#0a1628,#1a2a4a)"
   },
   "new-york-ai-automation-services": {
-    "title": "AI Automation Services for Businesses Across the US",
+    "title": "AI Automation Services for Businesses Across the Globe",
     "eyebrow": "04 AI AUTOMATION",
-    "intro": "Running a business across the US means managing rising operating costs, increasing customer expectations, and time-consuming manual work. We provide AI Automation Services for Businesses across the US to streamline operations, automate repetitive processes, connect business systems, and improve efficiency so you can reduce costs, increase productivity, and scale with confidence.",
-    "overviewHeading": "AI Automation Services Across the US for Smarter Business Operations",
-    "overviewText": "Growing a business across the US requires faster, smarter operations. Ajumi AI provides AI Workflow Automation Services across the US that automate lead management, customer support, scheduling, document processing, reporting, and other business workflows. We integrate AI with platforms like Salesforce, HubSpot, Microsoft 365, Slack, Google Workspace, QuickBooks, and NetSuite to streamline operations, improve efficiency, reduce manual work, and help businesses scale with confidence.",
+    "intro": "Running a business across the globe means managing rising operating costs, increasing customer expectations, and time-consuming manual work. We provide AI Automation Services for Businesses across the globe to streamline operations, automate repetitive processes, connect business systems, and improve efficiency so you can reduce costs, increase productivity, and scale with confidence.",
+    "overviewHeading": "AI Automation Services Across the Globe for Smarter Business Operations",
+    "overviewText": "Growing a business across the globe requires faster, smarter operations. Ajumi AI provides AI Workflow Automation Services across the globe that automate lead management, customer support, scheduling, document processing, reporting, and other business workflows. We integrate AI with platforms like Salesforce, HubSpot, Microsoft 365, Slack, Google Workspace, QuickBooks, and NetSuite to streamline operations, improve efficiency, reduce manual work, and help businesses scale with confidence.",
     "what": [
       "AI workflow automation for repetitive business processes",
       "Intelligent document processing and approval workflows",
@@ -726,7 +738,7 @@ const details: Record<string, ServiceDetail> = {
     "deliverables": [
       {
         "title": "Intelligent Workflow Automation",
-        "desc": "Replace repetitive manual tasks with intelligent workflows that automate approvals, document routing, notifications, and business processes. Our AI workflow automation services across the US improve productivity, reduce errors, and accelerate daily operations."
+        "desc": "Replace repetitive manual tasks with intelligent workflows that automate approvals, document routing, notifications, and business processes. Our AI workflow automation services across the globe improve productivity, reduce errors, and accelerate daily operations."
       },
       {
         "title": "CRM & Business System Integration",
@@ -762,7 +774,7 @@ const details: Record<string, ServiceDetail> = {
     "caseStudy": {
       "title": "Why US Businesses Choose AI Automation Services",
       "metric": "45,000+ Hours Saved Annually",
-      "desc": "US businesses operate in a highly competitive market where labor costs, customer expectations, and operational efficiency directly impact profitability. Our AI Automation Services for Businesses across the US streamline workflows, reduce manual work, and optimize business operations for sustainable growth."
+      "desc": "US businesses operate in a highly competitive market where labor costs, customer expectations, and operational efficiency directly impact profitability. Our AI Automation Services for Businesses across the globe streamline workflows, reduce manual work, and optimize business operations for sustainable growth."
     },
     "faqs": [
       {
@@ -789,7 +801,7 @@ const details: Record<string, ServiceDetail> = {
     "strategicApproach": [
       {
         "title": "Intelligent Workflow Automation",
-        "desc": "Replace repetitive manual tasks with intelligent workflows that automate approvals, document routing, notifications, and business processes. Our AI workflow automation services across the US improve productivity, reduce errors, and accelerate daily operations."
+        "desc": "Replace repetitive manual tasks with intelligent workflows that automate approvals, document routing, notifications, and business processes. Our AI workflow automation services across the globe improve productivity, reduce errors, and accelerate daily operations."
       },
       {
         "title": "Seamless Business System Integration",
@@ -841,7 +853,10 @@ const details: Record<string, ServiceDetail> = {
       "Marketing Agencies",
       "SaaS Companies",
       "Home Service Businesses",
-      "Non-Profit Organizations"
+      "Non-Profit Organizations",
+      "Yachting & Marine",
+      "Aviation",
+      "Insurance Companies"
     ],
     "locations": [
       "Northeast",
@@ -862,13 +877,13 @@ const details: Record<string, ServiceDetail> = {
     "tone": "linear-gradient(135deg,#0a1628,#1a2a4a)"
   },
   "new-york-ai-calling-services": {
-    "title": "AI Calling Services for Businesses Across the US",
+    "title": "AI Calling Services for Businesses Across the Globe",
     "eyebrow": "05 AI CALLING",
-    "intro": "Every missed call can cost your business valuable customers and revenue. Ajumi AI delivers AI Calling Services across the US to automate inbound and outbound calls, qualify leads, schedule appointments, and answer customer inquiries 24/7. Our AI voice agents integrate with your CRM and business systems to reduce costs, improve response times, and ensure every customer call is answered.",
+    "intro": "Every missed call can cost your business valuable customers and revenue. Ajumi AI delivers AI Calling Services across the globe to automate inbound and outbound calls, qualify leads, schedule appointments, and answer customer inquiries 24/7. Our AI voice agents integrate with your CRM and business systems to reduce costs, improve response times, and ensure every customer call is answered.",
     "overviewHeading": "AI Voice Calling Solutions for Smarter Customer Conversations",
-    "overviewText": "US businesses handle thousands of customer interactions every day. Long hold times, missed calls, and repetitive phone tasks can lead to lost sales and poor customer experiences. Our AI Voice Calling Solutions across the US use intelligent AI voice agents to answer calls, qualify leads, schedule appointments, and seamlessly transfer customers to your team when needed. We build customized AI voice solutions that integrate with Salesforce, HubSpot, Microsoft Dynamics, VoIP systems, scheduling platforms, and other business applications to automate conversations, capture every lead, and deliver consistent customer experiences.",
+    "overviewText": "US businesses handle thousands of customer interactions every day. Long hold times, missed calls, and repetitive phone tasks can lead to lost sales and poor customer experiences. Our AI Voice Calling Solutions across the globe use intelligent AI voice agents to answer calls, qualify leads, schedule appointments, and seamlessly transfer customers to your team when needed. We build customized AI voice solutions that integrate with Salesforce, HubSpot, Microsoft Dynamics, VoIP systems, scheduling platforms, and other business applications to automate conversations, capture every lead, and deliver consistent customer experiences.",
     "what": [
-      "Automate inbound and outbound business calls across the US",
+      "Automate inbound and outbound business calls across the globe",
       "Deploy intelligent AI Voice Agent Solutions for customer conversations",
       "Qualify leads before transferring them to sales representatives",
       "Schedule appointments through AI Phone Calling Automation",
@@ -952,7 +967,7 @@ const details: Record<string, ServiceDetail> = {
       },
       {
         "title": "Scalable AI Voice Agent Solutions",
-        "desc": "As your business grows, so does your call volume. Our AI Voice Agent Solutions across the US scale effortlessly to handle customer inquiries, outbound campaigns, appointment scheduling, and support requests without expanding your call center."
+        "desc": "As your business grows, so does your call volume. Our AI Voice Agent Solutions across the globe scale effortlessly to handle customer inquiries, outbound campaigns, appointment scheduling, and support requests without expanding your call center."
       },
       {
         "title": "Secure AI Voice Automation Services",
@@ -996,7 +1011,10 @@ const details: Record<string, ServiceDetail> = {
       "Education",
       "SaaS Companies",
       "Professional Services",
-      "E-commerce Businesses"
+      "E-commerce Businesses",
+      "Yachting & Marine",
+      "Aviation",
+      "Manufacturing"
     ],
     "locations": [
       "Northeast",
@@ -1017,10 +1035,10 @@ const details: Record<string, ServiceDetail> = {
     "tone": "linear-gradient(135deg,#0a1628,#1a2a4a)"
   },
   "new-york-ai-chatbot-services": {
-    "title": "Custom AI Chatbot Services Across the US",
+    "title": "Custom AI Chatbot Services Across the Globe",
     "eyebrow": "06 AI CHATBOT",
     "intro": "AI Chatbot Services help businesses eliminate missed leads, reduce response times, and automate customer conversations 24/7. Ajumi AI builds custom AI chatbot solutions that qualify leads, answer customer questions, schedule appointments, and improve customer experiences while reducing manual workload.",
-    "overviewHeading": "Custom AI Chatbot Development Services Across the US",
+    "overviewHeading": "Custom AI Chatbot Development Services Across the Globe",
     "overviewText": "US businesses manage thousands of customer interactions every day across websites, social media, and digital channels. Our AI Chatbot Development Services are built around your workflows, customer journey, and business goals. We develop Custom AI Chatbot Development Solutions that automate customer support, qualify leads, schedule appointments, answer FAQs, and streamline business operations. At Ajumi AI, we build intelligent AI Customer Support Chatbot Services using conversational AI, NLP, and generative AI. Every chatbot integrates seamlessly with your website, CRM, APIs, booking systems, and existing business software to deliver fast, personalized customer experiences.",
     "what": [
       "Develop Custom AI Chatbot Development Solutions for US businesses",
@@ -1094,7 +1112,7 @@ const details: Record<string, ServiceDetail> = {
       },
       {
         "q": "Are AI chatbots suitable for small businesses?",
-        "a": "Absolutely. We build AI customer service chatbots for startups, small businesses, and enterprises across the US. Every chatbot is customized to match your business size, industry, and customer needs."
+        "a": "Absolutely. We build AI customer service chatbots for startups, small businesses, and enterprises across the globe. Every chatbot is customized to match your business size, industry, and customer needs."
       },
       {
         "q": "Can AI chatbots provide human-like conversations?",
@@ -1160,7 +1178,10 @@ const details: Record<string, ServiceDetail> = {
       "Education",
       "SaaS Companies",
       "Professional Services",
-      "E-commerce Businesses"
+      "E-commerce Businesses",
+      "Yachting & Marine",
+      "Aviation",
+      "Manufacturing"
     ],
     "locations": [
       "Northeast",
@@ -1208,7 +1229,7 @@ const details: Record<string, ServiceDetail> = {
       },
       {
         "title": "Corporate Website Development Services",
-        "desc": "Our corporate website development services create professional digital platforms that represent your brand effectively. We focus on secure, scalable, and organized websites for growing businesses and enterprises across the US."
+        "desc": "Our corporate website development services create professional digital platforms that represent your brand effectively. We focus on secure, scalable, and organized websites for growing businesses and enterprises across the globe."
       },
       {
         "title": "E-commerce Website Development Services",
@@ -1216,7 +1237,7 @@ const details: Record<string, ServiceDetail> = {
       },
       {
         "title": "WordPress Website Development Services",
-        "desc": "Ajumi AI develops flexible WordPress websites with custom designs, SEO-friendly structures, and easy content management. We create websites that are fast, responsive, and simple to maintain for businesses looking to expand their digital presence across the US."
+        "desc": "Ajumi AI develops flexible WordPress websites with custom designs, SEO-friendly structures, and easy content management. We create websites that are fast, responsive, and simple to maintain for businesses looking to expand their digital presence across the globe."
       },
       {
         "title": "Shopify Website Development Services",
@@ -1252,8 +1273,8 @@ const details: Record<string, ServiceDetail> = {
     },
     "faqs": [
       {
-        "q": "What are website development services across the US?",
-        "a": "Website development services across the US include designing, developing, testing, and maintaining websites that help businesses build a strong online presence. These services include custom websites, business websites, e-commerce stores, WordPress websites, Shopify stores, and React-based solutions. Ajumi AI creates websites tailored to business goals, customer needs, and industry requirements."
+        "q": "What are website development services across the globe?",
+        "a": "Website development services across the globe include designing, developing, testing, and maintaining websites that help businesses build a strong online presence. These services include custom websites, business websites, e-commerce stores, WordPress websites, Shopify stores, and React-based solutions. Ajumi AI creates websites tailored to business goals, customer needs, and industry requirements."
       },
       {
         "q": "Why does my business need professional website development services?",
@@ -1268,8 +1289,8 @@ const details: Record<string, ServiceDetail> = {
         "a": "E-commerce website development services include product catalogs, secure payment options, shopping carts, customer accounts, inventory management, and optimized checkout experiences. Ajumi AI creates online stores designed to improve customer experience and increase sales opportunities. Our e-commerce solutions help US businesses grow online."
       },
       {
-        "q": "Do you offer WordPress website development services across the US?",
-        "a": "Yes, Ajumi AI provides WordPress website development services across the US, including custom designs, theme customization, plugin integration, and SEO-friendly structures. We create flexible WordPress websites that are easy to manage, secure, and optimized for performance. Our solutions help businesses maintain a strong online presence."
+        "q": "Do you offer WordPress website development services across the globe?",
+        "a": "Yes, Ajumi AI provides WordPress website development services across the globe, including custom designs, theme customization, plugin integration, and SEO-friendly structures. We create flexible WordPress websites that are easy to manage, secure, and optimized for performance. Our solutions help businesses maintain a strong online presence."
       },
       {
         "q": "How long does it take to develop a website?",
@@ -1331,7 +1352,10 @@ const details: Record<string, ServiceDetail> = {
       "Education",
       "SaaS Companies",
       "Professional Services",
-      "E-commerce Businesses"
+      "E-commerce Businesses",
+      "Yachting & Marine",
+      "Aviation",
+      "Manufacturing"
     ],
     "locations": [
       "Northeast",
@@ -1395,6 +1419,7 @@ export default async function ServiceDetailPage({
 
   return (
     <PageShell
+      titleClassName="text-[clamp(2.5rem,5vw,5rem)]"
       eyebrow={detail.eyebrow}
       title={
         <>
@@ -1413,7 +1438,7 @@ export default async function ServiceDetailPage({
         />
       )}
       <ServiceContent detail={detail} others={others} allDetails={details} />
-      <CTABanner />
+      <CTABanner justify />
     </PageShell>
   );
 }

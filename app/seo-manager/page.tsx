@@ -260,7 +260,7 @@ function PageRow({ page, onSave }: { page: PageSEO; onSave: (updated: PageSEO) =
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <span className="font-medium text-sm text-white">{page.label}</span>
-              <span className="text-[10px] font-mono text-white/30 hidden sm:inline">{page.path}</span>
+              <span className="text-[10px] tabular-nums text-white/30 hidden sm:inline">{page.path}</span>
               <span className="text-[9px] px-2 py-0.5 rounded-full border border-white/10 text-white/30 hidden md:inline">{page.schemaType}</span>
             </div>
             <p className="text-xs text-white/35 truncate mt-0.5 max-w-[400px]">{draft.title}</p>
@@ -305,7 +305,7 @@ function PageRow({ page, onSave }: { page: PageSEO; onSave: (updated: PageSEO) =
                         <div className="flex items-center gap-1 text-xs">
                           <span className="text-[#e8eaed] font-medium">Ajumi AI</span>
                           <span className="text-white/30">›</span>
-                          <span className="text-[#81c995] font-mono text-[11px] truncate">ajumiai.com{page.path}</span>
+                          <span className="text-[#81c995] tabular-nums text-[11px] truncate">ajumiai.com{page.path}</span>
                         </div>
                       </div>
                       <p className="text-[#8ab4f8] text-base font-medium leading-snug hover:underline cursor-pointer line-clamp-1 mb-1">
@@ -448,7 +448,7 @@ function PageRow({ page, onSave }: { page: PageSEO; onSave: (updated: PageSEO) =
                     <Field label="JSON-LD Schema">
                       <div className={`mt-1 rounded-lg border overflow-hidden ${schemaValid ? "border-white/10" : "border-red-500/50"}`}>
                         <div className="flex items-center justify-between px-3 py-2 bg-white/[0.03] border-b border-white/[0.06]">
-                          <span className="text-[10px] font-mono text-white/30">application/ld+json</span>
+                          <span className="text-[10px] tabular-nums text-white/30">application/ld+json</span>
                           {schemaValid
                             ? <span className="flex items-center gap-1 text-[10px] text-emerald-400"><CheckCircle2 className="w-3 h-3" /> Valid JSON</span>
                             : <span className="flex items-center gap-1 text-[10px] text-red-400"><AlertCircle className="w-3 h-3" /> Invalid JSON</span>}

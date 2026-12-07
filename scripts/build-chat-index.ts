@@ -16,12 +16,16 @@ import { EMBEDDING_MODEL, MAX_ANSWER_TOKENS } from "@/lib/chatbot/config";
 import { localEmbedder } from "@/lib/chatbot/embedder";
 import { extractPage, toSitePath } from "@/lib/chatbot/extract";
 import { defaultLLMChain } from "@/lib/chatbot/llm";
+import { toPlainText } from "@/lib/chatbot/protocol";
 import { createRetriever, INDEX_PATH } from "@/lib/chatbot/retriever";
+import { structuredSections } from "@/lib/chatbot/structured-content";
 import { SUGGESTED_QUESTIONS } from "@/lib/chatbot/suggested-questions";
 import type { Chunk, ChatIndex, SuggestedAnswer } from "@/lib/chatbot/types";
 
 const MAX_PAGES = 200;
 const EMBED_BATCH = 32;
+const RATE_LIMIT_RETRIES = 4;
+const RATE_LIMIT_WAIT_MS = 20_000;
 
 try {
   process.loadEnvFile(".env");
@@ -69,8 +73,10 @@ async function crawl(origin: string) {
     }
 
     const page = extractPage(await res.text(), origin);
+    // Content hidden behind client-side tabs (e.g. pricing categories) is added from the data files.
+    const sections = [...page.sections, ...structuredSections(path)];
     // The homepage h1 is a slogan; "Home" reads better as a source link.
-    pages.push({ url: path, title: path === "/" ? "Home" : page.title, sections: page.sections });
+    pages.push({ url: path, title: path === "/" ? "Home" : page.title, sections });
     console.log(`  ✓ ${path}  (${page.sections.length} sections)`);
 
     for (const link of page.links) {
@@ -122,16 +128,27 @@ async function precomputeSuggested(chunks: Chunk[]): Promise<SuggestedAnswer[]> 
       console.warn(`  ✗ "${question}": no relevant content found; it will be answered live.`);
       continue;
     }
-    try {
-      const { provider, text } = await defaultLLMChain.stream(plan.messages, { maxTokens: MAX_ANSWER_TOKENS });
-      let answer = "";
-      for await (const part of text) answer += part;
-      answer = answer.trim();
-      if (!answer) throw new Error("empty answer");
-      results.push({ question, answer, sources: plan.sources });
-      console.log(`  ✓ "${question}" (${provider})`);
-    } catch (err) {
-      console.warn(`  ✗ "${question}": ${err instanceof Error ? err.message : err}`);
+    // Free tiers limit tokens per minute, so wait and retry instead of skipping the question.
+    for (let attempt = 1; attempt <= RATE_LIMIT_RETRIES; attempt++) {
+      try {
+        const { provider, text } = await defaultLLMChain.stream(plan.messages, { maxTokens: MAX_ANSWER_TOKENS });
+        let answer = "";
+        for await (const part of text) answer += part;
+        answer = toPlainText(answer).trim();
+        if (!answer) throw new Error("empty answer");
+        results.push({ question, answer, sources: plan.sources });
+        console.log(`  ✓ "${question}" (${provider})`);
+        break;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        if (attempt < RATE_LIMIT_RETRIES && /\b429\b|rate limit/i.test(message)) {
+          console.warn(`  … "${question}": rate limited, retrying in ${RATE_LIMIT_WAIT_MS / 1000}s`);
+          await new Promise((r) => setTimeout(r, RATE_LIMIT_WAIT_MS));
+          continue;
+        }
+        console.warn(`  ✗ "${question}": ${message.slice(0, 200)}`);
+        break;
+      }
     }
   }
   return results;

@@ -16,6 +16,7 @@ export default function WorkPage() {
 
   return (
     <PageShell
+      titleClassName="text-[clamp(2.5rem,5vw,5rem)]"
       eyebrow="Selected Work"
       title={<>Revenue results, <span className="text-ember italic">verified</span>.</>}
       intro="Case studies spanning DTC e-commerce, B2B SaaS, and mobile apps — every campaign built around measurable results: more revenue per ad dollar, more website traffic, and more customers."
@@ -26,8 +27,8 @@ export default function WorkPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <Works />
-      <CTABanner />
+      <Works justify />
+      <CTABanner justify />
     </PageShell>
   );
 }

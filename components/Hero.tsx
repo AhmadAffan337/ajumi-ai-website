@@ -100,27 +100,27 @@ export function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-20 flex-1 flex flex-col justify-center items-center text-center px-8 md:px-14 max-w-[1500px] mx-auto w-full pt-24 pb-32"
+        className="relative z-20 flex-1 flex flex-col justify-center items-center text-center container-page w-full pt-24 pb-32"
       >
         {/* Eyebrow */}
         <motion.div
           variants={enhancedFadeUp}
-          className="flex items-center justify-center gap-3 mb-6 text-[11px] uppercase tracking-[0.35em] text-white/50 font-medium"
+          className="flex items-center justify-center gap-3 mb-6 text-xs md:text-sm uppercase tracking-[0.2em] text-white/85 font-semibold"
         >
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-ember animate-pulse flex-shrink-0" />
-          Based in New York · Serving Businesses Across the US
+          Based in New York · Serving Businesses Across the Globe
         </motion.div>
 
         {/* Heading */}
-        <h1 className="font-display leading-[0.9] tracking-tight text-[clamp(3rem,7.5vw,8.5rem)] font-normal mb-6 max-w-5xl">
+        <h1 className="font-display leading-[0.9] tracking-tight text-[clamp(2.75rem,6.25vw,7rem)] font-normal mb-6 max-w-5xl">
           <span className="block overflow-hidden pb-[0.2em] -mb-[0.1em]">
             <motion.span variants={lineReveal} custom={0} className="block">
-              Missing calls?
+              AI that Works.
             </motion.span>
           </span>
           <span className="block overflow-hidden pb-[0.2em] -mb-[0.1em]">
             <motion.span variants={lineReveal} custom={1} className="block">
-              Get more <span className="text-ember italic">customers</span>.
+              Marketing that <span className="text-ember italic">Sells</span>.
             </motion.span>
           </span>
         </h1>
@@ -130,7 +130,7 @@ export function Hero() {
           variants={enhancedFadeUp}
           className="max-w-3xl mx-auto text-white/75 text-lg md:text-xl leading-relaxed mb-8 font-light"
         >
-          We help US businesses get more calls, more leads and less wasted ad spend.
+          We combine AI automation with performance marketing to help businesses worldwide win more calls, more leads and waste less ad spend.
         </motion.p>
 
         {/* CTAs */}
@@ -153,8 +153,8 @@ export function Hero() {
           <div className="flex gap-10 sm:gap-14">
             {stats.map((s) => (
               <div key={s.label} className="text-right">
-                <div className="text-[9px] uppercase tracking-[0.4em] text-white/35 mb-1">{s.label}</div>
-                <div className="font-display text-lg md:text-xl text-white">{s.value}</div>
+                <div className="text-[11px] md:text-xs uppercase tracking-[0.2em] text-white/80 font-semibold mb-1.5">{s.label}</div>
+                <div className="font-display text-xl md:text-2xl font-semibold text-white">{s.value}</div>
               </div>
             ))}
           </div>

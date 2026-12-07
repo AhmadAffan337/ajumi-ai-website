@@ -13,7 +13,7 @@ export default function NotFound() {
       }
       intro="The page you are looking for doesn't exist, was removed, or the URL was mistyped."
     >
-      <div className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32 flex flex-col items-center text-center">
+      <div className="container-page pb-32 flex flex-col items-center text-center">
         <div className="p-12 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-xl max-w-lg w-full space-y-6">
           <div className="font-display text-8xl font-bold tracking-tighter text-ember animate-pulse">
             404

@@ -15,6 +15,7 @@ export default function BlogPage() {
 
   return (
     <PageShell
+      titleClassName="text-[clamp(2.5rem,5vw,5rem)]"
       eyebrow="Blog"
       title={<>SEO & growth <span className="text-ember italic">intelligence</span>.</>}
       intro="Actionable playbooks on technical SEO, paid media scaling, creator content strategy, and clear revenue reporting — written by our senior growth team."

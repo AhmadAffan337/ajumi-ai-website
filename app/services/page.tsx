@@ -16,6 +16,7 @@ export default function ServicesPage() {
 
   return (
     <PageShell
+      titleClassName="text-[clamp(2.5rem,5vw,5rem)]"
       eyebrow="Our Services"
       title={<>Technical SEO, paid media, <span className="text-ember italic">& creative</span>.</>}
       intro="We operate as your embedded senior growth team — handling SEO, paid ads, AI search visibility and customer follow-up so more of your leads become customers."
@@ -27,7 +28,7 @@ export default function ServicesPage() {
         />
       )}
       <ServicesGrid />
-      <CTABanner />
+      <CTABanner justify />
     </PageShell>
   );
 }

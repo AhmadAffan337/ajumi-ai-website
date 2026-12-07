@@ -5,10 +5,10 @@ import { ArrowUpRight } from "lucide-react";
 
 export function Methodology() {
   return (
-    <section id="methodology" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto border-t border-white/5">
-      <div className="flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
+    <section id="methodology" className="relative py-20 md:py-24 container-page border-t border-white/5">
+      <div className="flex items-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-8">
         <span className="text-ember">(05)</span>
-        <span className="h-px w-8 bg-white/20" />
+        <span className="h-px w-8 bg-white/40" />
         <span>Our Methodology</span>
       </div>
       <motion.h2
@@ -31,7 +31,7 @@ export function Methodology() {
           className="group relative p-8 rounded-lg border border-white/10 bg-white/[0.01] hover:bg-white/[0.02] transition-colors"
         >
           <div className="h-40 w-full mb-6 border border-white/5 rounded bg-black/40 p-4 flex flex-col justify-between overflow-hidden relative">
-            <span className="text-[10px] font-mono text-white/40 uppercase">Attribution Engine Precision</span>
+            <span className="text-[10px] tabular-nums text-white/40 uppercase">Attribution Engine Precision</span>
             {/* Attribution chart comparison */}
             <div className="space-y-3 mt-4">
               <div>
@@ -81,7 +81,7 @@ export function Methodology() {
           className="group relative p-8 rounded-lg border border-white/10 bg-white/[0.01] hover:bg-white/[0.02] transition-colors"
         >
           <div className="h-40 w-full mb-6 border border-white/5 rounded bg-black/40 p-4 flex justify-center items-center overflow-hidden relative">
-            <span className="absolute top-4 left-4 text-[10px] font-mono text-white/40 uppercase">Creative Velocity Loop</span>
+            <span className="absolute top-4 left-4 text-[10px] tabular-nums text-white/40 uppercase">Creative Velocity Loop</span>
             <div className="flex gap-3 items-end mt-4">
               {[60, 100, 80].map((h, i) => (
                 <div key={i} className="flex flex-col items-center gap-2">
@@ -94,7 +94,7 @@ export function Methodology() {
                       className="w-full rounded-t bg-ember"
                     />
                   </div>
-                  <span className="text-[8px] font-mono text-white/30">V{i + 1}</span>
+                  <span className="text-[8px] tabular-nums text-white/30">V{i + 1}</span>
                 </div>
               ))}
             </div>
@@ -114,7 +114,7 @@ export function Methodology() {
           className="group relative p-8 rounded-lg border border-white/10 bg-white/[0.01] hover:bg-white/[0.02] transition-colors"
         >
           <div className="h-40 w-full mb-6 border border-white/5 rounded bg-black/40 p-4 flex flex-col justify-between overflow-hidden relative">
-            <span className="text-[10px] font-mono text-white/40 uppercase">Scale Optimization (Budget)</span>
+            <span className="text-[10px] tabular-nums text-white/40 uppercase">Scale Optimization (Budget)</span>
             <div className="flex justify-between items-end mt-4">
               <div className="space-y-1">
                 <span className="text-[8px] uppercase tracking-wider text-white/30">Budget Cap</span>

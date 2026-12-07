@@ -8,9 +8,9 @@ import { industries } from "@/lib/industries";
 
 function SectionLabel({ index, title }: { index: string; title: string }) {
   return (
-    <div className="flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
+    <div className="flex items-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-8">
       <span className="text-ember">({index})</span>
-      <span className="h-px w-8 bg-white/20" />
+      <span className="h-px w-8 bg-white/40" />
       <span>{title}</span>
     </div>
   );
@@ -73,22 +73,24 @@ const approach = [
   { n: "04", t: "We report and improve", d: "Every month you see what worked, what didn't and what we're doing next." },
 ];
 
-export function About() {
+export function About({ justify = false, hideLabel = false }: { justify?: boolean; hideLabel?: boolean } = {}) {
   return (
-    <section id="about" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto">
-      <div className="flex items-center justify-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
-        <span className="text-ember">(01)</span>
-        <span className="h-px w-8 bg-white/20" />
-        <span>About Us</span>
-        <span className="h-px w-8 bg-white/20" />
-      </div>
+    <section id="about" className="relative py-20 md:py-24 container-page">
+      {!hideLabel && (
+        <div className="flex items-center justify-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-8">
+          <span className="text-ember">(01)</span>
+          <span className="h-px w-8 bg-white/40" />
+          <span>About Us</span>
+          <span className="h-px w-8 bg-white/40" />
+        </div>
+      )}
       <div className="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.98] tracking-tight"
+          className="font-display text-[clamp(2.25rem,4.75vw,4.75rem)] leading-[1] tracking-tight"
         >
           Engineering AI-Powered <span className="text-ember italic">Digital Growth</span> for US Businesses 
         </motion.h2>
@@ -122,7 +124,7 @@ From technical SEO and local search to AI agents, CRM automation, paid media, an
             <div className="font-display text-6xl md:text-7xl leading-none tabular-nums">
               <AnimatedCounter to={s.to} decimals={s.decimals} suffix={s.suffix} />
             </div>
-            <p className="text-white/50 max-w-xs pt-3 text-sm">{s.label}</p>
+            <p className={`text-white/50 max-w-xs pt-3 text-sm text-pretty ${justify ? "text-center" : ""}`}>{s.label}</p>
           </motion.div>
         ))}
       </div>
@@ -145,7 +147,7 @@ From technical SEO and local search to AI agents, CRM automation, paid media, an
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, delay: 0.15 }}
-          className="md:col-span-7 space-y-5 text-white/65 leading-relaxed"
+          className={`md:col-span-7 space-y-5 text-white/65 leading-relaxed ${justify ? "text-justify hyphens-auto" : ""}`}
         >
           <p>
             Most business owners don&apos;t have time to learn search engines, ad platforms and new technology. They
@@ -176,11 +178,11 @@ From technical SEO and local search to AI agents, CRM automation, paid media, an
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: i * 0.1 }}
-                className="hover-card p-8 rounded-xl border border-white/10 bg-white/[0.02]"
+                className="hover-card p-6 lg:p-7 rounded-xl border border-white/10 bg-white/[0.02]"
               >
                 <Icon className="hover-icon w-6 h-6 text-ember mb-5" />
                 <h4 className="font-display text-2xl text-white">{v.title}</h4>
-                <p className="mt-3 text-white/60 text-sm leading-relaxed">{v.desc}</p>
+                <p className={`mt-3 text-white/60 text-sm leading-relaxed ${justify ? "text-justify hyphens-auto" : ""}`}>{v.desc}</p>
               </motion.div>
             );
           })}
@@ -198,7 +200,7 @@ From technical SEO and local search to AI agents, CRM automation, paid media, an
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: i * 0.1 }}
-              className="border-t border-white/15 pt-6"
+              className="border-t border-white/15 pt-6 text-center"
             >
               <div className="font-display text-5xl text-white/15">{a.n}</div>
               <h4 className="mt-3 font-display text-xl text-white">{a.t}</h4>

@@ -103,8 +103,8 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative pt-24 pb-12 px-8 md:px-14 border-t border-white/10 bg-[#040404]">
-      <div className="max-w-[1500px] mx-auto">
+    <footer className="relative pt-24 pb-12 border-t border-white/10 bg-[#040404]">
+      <div className="container-page">
         <div className="grid lg:grid-cols-5 md:grid-cols-2 gap-10 text-sm items-start">
           {/* Col 1: Brand & Logo */}
           <div className="lg:col-span-1 space-y-6">
@@ -220,8 +220,8 @@ export function Footer() {
           {/* Col 5: Newsletter */}
           <div>
             <div className="text-xs uppercase tracking-[0.25em] text-white/40 mb-4 font-semibold">Growth Newsletter</div>
-            <p className="text-white/60 mb-4 text-xs leading-relaxed font-light">
-              Get a short, practical email every two weeks on getting found in AI search, ads that pay off, and growing with technology.
+            <p className="text-white/60 mb-4 text-xs leading-relaxed font-light text-justify hyphens-manual! text-wrap!">
+              Get a short, prac&shy;tical email every two weeks on get&shy;ting found in AI search, ads that pay off, and grow&shy;ing with tech&shy;nol&shy;ogy.
             </p>
             <form onSubmit={(e) => e.preventDefault()} className="relative">
               <input

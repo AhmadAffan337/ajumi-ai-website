@@ -16,21 +16,23 @@ import {
   Layers,
   ArrowRight
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { CTAButton } from "./CTAButton";
+import {
+  additionalServices,
+  automationPlans,
+  bundles,
+  seoPlans,
+  socialPlans,
+  websitePlans,
+  type AddonIcon,
+} from "@/lib/pricing";
 
 type CategoryKey = "bundles" | "website" | "seo" | "social" | "automation" | "addons";
 
-interface PricingPlan {
-  name: string;
-  price: string;
-  period?: string;
-  popular?: boolean;
-  badge?: string;
-  desc?: string;
-  features: string[];
-}
+const ADDON_ICONS: Record<AddonIcon, LucideIcon> = { creative: Zap, retention: ShieldCheck, tech: Layers };
 
-export function Pricing() {
+export function Pricing({ justify = false }: { justify?: boolean } = {}) {
   const [activeCategory, setActiveCategory] = useState<CategoryKey>("bundles");
   const router = useRouter();
 
@@ -47,303 +49,14 @@ export function Pricing() {
     { key: "addons" as CategoryKey, label: "Additional Services", icon: PlusCircle },
   ];
 
-  // 1. Recommended Growth Bundles
-  const bundles: PricingPlan[] = [
-    {
-      name: "Ajumi Starter Plan",
-      price: "$2,497",
-      period: "/month",
-      desc: "Perfect foundation for small businesses scaling local authority and organic search.",
-      features: [
-        "Basic SEO (10 Keywords, On-Page & Local)",
-        "Google Business Profile Management",
-        "1 Social Media Platform Management",
-        "Monthly Strategy & Performance Reports",
-        "Dedicated Account Coordinator"
-      ],
-    },
-    {
-      name: "Ajumi Growth Plan",
-      price: "$3,997",
-      period: "/month",
-      popular: true,
-      badge: "Most Popular",
-      desc: "High-impact growth engine built for scaling market share across search and social.",
-      features: [
-        "Growth SEO (20 Keywords, Technical & Blogs)",
-        "Google Business Profile Management",
-        "2 Social Media Platforms Management",
-        "Website Maintenance & Performance Care",
-        "Competitor Gap Analysis & Citation Building"
-      ],
-    },
-    {
-      name: "Ajumi Scale Plan",
-      price: "$6,997",
-      period: "/month",
-      badge: "High Velocity",
-      desc: "Comprehensive multi-channel dominance powered by advanced search, ads, and AI.",
-      features: [
-        "Advanced SEO (30 Keywords & Authority Links)",
-        "Paid Advertising Management (Google & Meta)",
-        "Google Business Profile Management",
-        "2 Social Media Platforms Management",
-        "24/7 AI Lead Qualification Chatbot"
-      ],
-    },
-    {
-      name: "Ajumi AI Growth Suite",
-      price: "$11,997",
-      period: "/month",
-      badge: "Full Ecosystem",
-      desc: "Unrestricted digital marketing ecosystem including all services + AI Automation & Executive Strategy.",
-      features: [
-        "Full Ecosystem - All Services Included",
-        "Advanced SEO & Authority Link Building",
-        "Omnichannel Paid Ads & Social Management",
-        "AI Chatbots, Voice Agents & CRM Automation",
-        "Custom Software / AI Strategy & Advisory",
-        "24/7 Priority Support & Dedicated Growth Board"
-      ],
-    },
-  ];
-
-  // 2. Website Development
-  const websitePlans: PricingPlan[] = [
-    {
-      name: "Ajumi Starter Website",
-      price: "$2,000",
-      period: "one-time",
-      desc: "Professional online presence for startups and small businesses.",
-      features: [
-        "Up to 5 Custom Pages",
-        "Professional & Mobile-Responsive Design",
-        "Basic SEO Optimization",
-        "Fast Performance Tuning",
-        "Contact Forms & Google Maps Integration"
-      ],
-    },
-    {
-      name: "Ajumi Business Website",
-      price: "$3,500",
-      period: "one-time",
-      popular: true,
-      badge: "Best Value",
-      desc: "High-converting web architecture for growing brands and agencies.",
-      features: [
-        "Up to 10 Custom Pages",
-        "Advanced UI/UX Design Tokens",
-        "High-Intent Lead Gen Forms",
-        "Enhanced On-Page & Schema SEO",
-        "Service Pages & Portfolio Showcase Gallery"
-      ],
-    },
-    {
-      name: "Ajumi Advanced Website",
-      price: "$4,500",
-      period: "one-time",
-      desc: "Feature-rich dynamic platform with CRM & booking integrations.",
-      features: [
-        "CRM Integration (GoHighLevel, HubSpot, etc.)",
-        "Automated Booking & Scheduling Systems",
-        "Custom API Integrations",
-        "Advanced Automation & Workflows",
-        "SSL, Analytics & Speed Optimization"
-      ],
-    },
-    {
-      name: "Ajumi Enterprise Website",
-      price: "$5,000+",
-      period: "custom quote",
-      badge: "Enterprise",
-      desc: "Scalable multi-location infrastructure for enterprise organizations.",
-      features: [
-        "Multi-Location / Multi-Tenant Architecture",
-        "Enterprise Architecture & Custom Codebase",
-        "Custom Feature Development",
-        "Scalable Cloud Infrastructure",
-        "Dedicated SLA & Maintenance Support"
-      ],
-    },
-  ];
-
-  // 3. SEO & Organic Growth
-  const seoPlans: PricingPlan[] = [
-    {
-      name: "Ajumi Basic SEO",
-      price: "$1,000",
-      period: "/month",
-      desc: "Essential search visibility setup for local businesses.",
-      features: [
-        "10 Target Keyword Ranking Strategy",
-        "On-Page SEO & Meta Data Optimization",
-        "Google Search Console Setup & Monitoring",
-        "Local SEO Optimization",
-        "Monthly Ranking & Traffic Reports"
-      ],
-    },
-    {
-      name: "Ajumi Growth SEO",
-      price: "$1,750",
-      period: "/month",
-      popular: true,
-      badge: "Recommended",
-      desc: "Aggressive organic growth targeting high-converting search intent.",
-      features: [
-        "20 Target Keyword Ranking Strategy",
-        "Technical SEO & Code Architecture Tuning",
-        "Google Business Profile Optimization",
-        "Citation Building & Directory Submissions",
-        "Monthly Blog Content Pillars",
-        "In-depth Competitor Gap Analysis"
-      ],
-    },
-    {
-      name: "Ajumi Advanced SEO",
-      price: "$3,000",
-      period: "/month",
-      badge: "Authority Scale",
-      desc: "Dominant organic search authority for competitive national industries.",
-      features: [
-        "30+ Target Keyword Ranking Strategy",
-        "High-Authority Backlink Acquisition & Digital PR",
-        "Editorial Guest Posting Placements",
-        "Multi-Area Location Pages",
-        "Monthly Strategic Advisory & Conversion Tracking",
-        "24/7 Priority Support & Rank Guarantee"
-      ],
-    },
-  ];
-
-  // 4. Social Media & Paid Advertising
-  const socialPlans: PricingPlan[] = [
-    {
-      name: "Ajumi Social Media Management",
-      price: "$1,000",
-      period: "/platform/mo",
-      desc: "Multi-platform options: 2 Platforms = $1,750/mo | 3 Platforms = $2,500/mo.",
-      features: [
-        "Brand Social Strategy & Content Pillars",
-        "High-Craft Graphic Design & AI Visuals",
-        "Trending Short-Form Video & Reels Production",
-        "Monthly Editorial Content Calendar",
-        "Proactive Community Engagement & Reporting"
-      ],
-    },
-    {
-      name: "Ajumi Paid Advertising Management",
-      price: "$1,000 - $2,000",
-      period: "/month",
-      popular: true,
-      badge: "Ad Spend Billed Separately",
-      desc: "Full-funnel campaign management across Google Ads, Meta, and TikTok.",
-      features: [
-        "Omnichannel Campaign Architecture & Setup",
-        "Audience Research & Demographic Targeting",
-        "Landing Page Conversion Advice",
-        "Server-Side Conversion Tracking & Pixel Setup",
-        "Daily Bid Optimization & Creative Iteration"
-      ],
-    },
-  ];
-
-  // 5. AI & Business Automation
-  const automationPlans: PricingPlan[] = [
-    {
-      name: "Ajumi Google Business Profile",
-      price: "$750",
-      period: "/month",
-      desc: "Optimize and maintain your local map pack presence to dominate local search.",
-      features: [
-        "Daily GBP Posts & Offer Updates",
-        "Local Photo & Video Geo-Tagging",
-        "Review Management & Automated Responses",
-        "Spam Edit Defense & Listing Protection",
-        "Local Map Pack Ranking Analytics"
-      ],
-    },
-    {
-      name: "Ajumi AI Chatbot Solutions",
-      price: "$1,150",
-      period: "/month",
-      popular: true,
-      badge: "24/7 Lead Qual",
-      desc: "Intelligent conversational agent integrated directly into your website & CRM.",
-      features: [
-        "Custom Trained AI Knowledge Base",
-        "24/7 Instant Lead Qualification",
-        "CRM Integration (GoHighLevel, HubSpot, Zapier)",
-        "Automated Meeting Scheduling",
-        "Multi-language Conversational Support"
-      ],
-    },
-    {
-      name: "Ajumi AI Receptionist & Voice Agent",
-      price: "$1,000 - $3,000",
-      period: "/month",
-      badge: "24/7 Answering",
-      desc: "Human-sounding AI voice agent answering phone calls, scheduling, and sending text-backs.",
-      features: [
-        "24/7 Phone Call Answering & Routing",
-        "Natural Voice Conversational AI",
-        "Instant Missed-Call Text-Back Automation",
-        "Real-Time Calendar Appointment Booking",
-        "Call Transcript & Sentiment Analysis Dashboard"
-      ],
-    },
-    {
-      name: "Ajumi CRM & Business Automation",
-      price: "Starting at $3,000",
-      period: "one-time setup",
-      desc: "Complete business workflow automation setup on GoHighLevel, HubSpot, or custom APIs.",
-      features: [
-        "Complete CRM Onboarding & Pipelines",
-        "Email & SMS Automated Nurture Sequences",
-        "Lead Tagging, Scoring & Assignment Rules",
-        "Zapier / Make.com Custom Integrations",
-        "Team Staff Training & Documentation"
-      ],
-    },
-  ];
-
-  // 6. Additional Services
-  const additionalServices = [
-    {
-      category: "Creative Services",
-      icon: Zap,
-      items: [
-        { title: "Drone Photography & Video", price: "$1,000 – $6,000", detail: "High-resolution aerial footage and video production." },
-        { title: "Professional Copywriting", price: "$800 – $2,000", detail: "Sales landing pages, brand messaging, and ad copy." },
-      ],
-    },
-    {
-      category: "Retention & Customer Lifetime Value",
-      icon: ShieldCheck,
-      items: [
-        { title: "Reputation Management", price: "$500 – $2,000/mo", detail: "Active brand monitoring, sentiment control & PR protection." },
-        { title: "Review Generation", price: "$500 – $2,000/mo", detail: "Automated customer review request sequences (Google, Yelp, Trustpilot)." },
-        { title: "Email & SMS Marketing", price: "$750 – $5,000/mo", detail: "Automated retention flows, campaigns, and subscriber list growth." },
-      ],
-    },
-    {
-      category: "Tech & Specialized Custom Work",
-      icon: Layers,
-      items: [
-        { title: "Landing Page Design", price: "$500 – $1,000 / page", detail: "High-converting standalone sales pages designed for ad campaigns." },
-        { title: "Conversion Optimization (CRO)", price: "$500 – $2,000/mo", detail: "A/B testing, heatmap auditing, and checkout friction tuning." },
-        { title: "Custom Software & AI Solutions", price: "Custom Quote", detail: "Bespoke web applications, AI models, and enterprise API integrations." },
-      ],
-    },
-  ];
-
   return (
-    <section id="pricing" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto text-center flex flex-col items-center">
+    <section id="pricing" className="relative py-20 md:py-24 container-page text-center flex flex-col items-center">
       {/* Header Badge */}
-      <div className="flex items-center justify-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
+      <div className="flex items-center justify-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-8">
         <span className="text-ember">(07)</span>
-        <span className="h-px w-8 bg-white/20" />
+        <span className="h-px w-8 bg-white/40" />
         <span>Comprehensive Pricing & Services Guide</span>
-        <span className="h-px w-8 bg-white/20" />
+        <span className="h-px w-8 bg-white/40" />
       </div>
 
       {/* Main Heading */}
@@ -364,7 +77,7 @@ export function Pricing() {
       </div>
 
       {/* Category Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-16 scrollbar-none border-b border-white/10">
+      <div className="flex items-center gap-2 max-w-full overflow-x-auto pb-4 mb-16 scrollbar-none border-b border-white/10">
         {categories.map((cat) => {
           const Icon = cat.icon;
           const isActive = activeCategory === cat.key;
@@ -372,7 +85,7 @@ export function Pricing() {
             <button
               key={cat.key}
               onClick={() => setActiveCategory(cat.key)}
-              className={`relative flex items-center gap-2.5 px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-all whitespace-nowrap ${
+              className={`relative flex items-center gap-2.5 px-4 min-[1440px]:px-6 py-3 rounded-full text-xs uppercase tracking-widest font-semibold transition-all whitespace-nowrap ${
                 isActive ? "text-black" : "text-white/60 hover:text-white hover:bg-white/[0.04]"
               }`}
             >
@@ -408,7 +121,7 @@ export function Pricing() {
               {bundles.map((p, i) => (
                 <div
                   key={p.name}
-                  className={`hover-card relative p-8 rounded-xl border flex flex-col justify-between ${
+                  className={`hover-card relative p-6 min-[1440px]:p-8 rounded-xl border flex flex-col justify-between ${
                     p.popular
                       ? "border-ember bg-ember/[0.05] shadow-2xl shadow-ember/10"
                       : "border-white/10 bg-white/[0.02] hover:border-white/20"
@@ -422,12 +135,12 @@ export function Pricing() {
                       </span>
                       )}
                     </div>
-                    <h3 className="font-display text-2xl text-white">{p.name}</h3>
+                    <h3 className="font-display text-xl min-[1440px]:text-2xl text-white">{p.name}</h3>
                     <div className="mt-6 flex items-end gap-2">
                       <span className="font-display text-4xl md:text-5xl leading-none text-white">{p.price}</span>
                       <span className="text-white/50 text-xs mb-1">{p.period}</span>
                     </div>
-                    <p className="mt-4 text-white/60 text-xs leading-relaxed min-h-[3.75rem]">{p.desc}</p>
+                    <p className={`mt-4 text-white/60 text-xs leading-relaxed min-h-[3.75rem] ${justify ? "text-justify hyphens-auto" : ""}`}>{p.desc}</p>
                     <div className="my-6 h-px bg-white/10" />
                     <div className="text-[10px] uppercase tracking-widest text-white/40 mb-4">Included Features</div>
                     <ul className="space-y-3">
@@ -474,7 +187,7 @@ export function Pricing() {
               {websitePlans.map((p) => (
                 <div
                   key={p.name}
-                  className={`relative p-8 rounded-xl border flex flex-col justify-between ${
+                  className={`relative p-6 min-[1440px]:p-8 rounded-xl border flex flex-col justify-between ${
                     p.popular ? "border-ember bg-ember/[0.05]" : "border-white/10 bg-white/[0.02]"
                   }`}
                 >
@@ -486,12 +199,12 @@ export function Pricing() {
                       </span>
                       )}
                     </div>
-                    <h3 className="font-display text-2xl text-white">{p.name}</h3>
+                    <h3 className="font-display text-xl min-[1440px]:text-2xl text-white">{p.name}</h3>
                     <div className="mt-6 flex items-end gap-2">
                       <span className="font-display text-4xl leading-none text-white">{p.price}</span>
                       <span className="text-white/50 text-xs mb-1">{p.period}</span>
                     </div>
-                    <p className="mt-4 text-white/60 text-xs leading-relaxed min-h-[2.5rem]">{p.desc}</p>
+                    <p className={`mt-4 text-white/60 text-xs leading-relaxed min-h-[2.5rem] ${justify ? "text-justify hyphens-auto" : ""}`}>{p.desc}</p>
                     <div className="my-6 h-px bg-white/10" />
                     <ul className="space-y-3">
                       {p.features.map((f) => (
@@ -569,7 +282,7 @@ export function Pricing() {
                     <span className="font-display text-5xl leading-none text-white">{p.price}</span>
                     <span className="text-white/50 text-xs mb-1">{p.period}</span>
                   </div>
-                  <p className="mt-4 text-white/60 text-xs leading-relaxed min-h-[2.5rem]">{p.desc}</p>
+                  <p className={`mt-4 text-white/60 text-xs leading-relaxed min-h-[2.5rem] ${justify ? "text-justify hyphens-auto" : ""}`}>{p.desc}</p>
                   <div className="my-6 h-px bg-white/10" />
                   <ul className="space-y-3">
                     {p.features.map((f) => (
@@ -621,7 +334,7 @@ export function Pricing() {
                     <span className="font-display text-4xl md:text-5xl leading-none text-white">{p.price}</span>
                     <span className="text-white/50 text-xs mb-1">{p.period}</span>
                   </div>
-                  <p className="mt-4 text-white/60 text-sm leading-relaxed">{p.desc}</p>
+                  <p className={`mt-4 text-white/60 text-sm leading-relaxed ${justify ? "text-justify hyphens-auto" : ""}`}>{p.desc}</p>
                   <div className="my-6 h-px bg-white/10" />
                   <div className="text-xs uppercase tracking-widest text-white/40 mb-4">Service Scope</div>
                   <ul className="space-y-3">
@@ -659,7 +372,7 @@ export function Pricing() {
             {automationPlans.map((p) => (
               <div
                 key={p.name}
-                className={`relative p-8 rounded-xl border flex flex-col justify-between ${
+                className={`relative p-6 min-[1440px]:p-8 rounded-xl border flex flex-col justify-between ${
                   p.popular ? "border-ember bg-ember/[0.05]" : "border-white/10 bg-white/[0.02]"
                 }`}
               >
@@ -676,7 +389,7 @@ export function Pricing() {
                     <span className="font-display text-3xl leading-none text-white">{p.price}</span>
                     <span className="text-white/50 text-[10px] mb-1">{p.period}</span>
                   </div>
-                  <p className="mt-4 text-white/60 text-xs leading-relaxed min-h-[3rem]">{p.desc}</p>
+                  <p className={`mt-4 text-white/60 text-xs leading-relaxed min-h-[3rem] ${justify ? "text-justify hyphens-auto" : ""}`}>{p.desc}</p>
                   <div className="my-6 h-px bg-white/10" />
                   <ul className="space-y-3">
                     {p.features.map((f) => (
@@ -712,7 +425,7 @@ export function Pricing() {
           >
             <div className="grid md:grid-cols-3 gap-8">
               {additionalServices.map((sec) => {
-                const SecIcon = sec.icon;
+                const SecIcon = ADDON_ICONS[sec.icon];
                 return (
                   <div
                     key={sec.category}
@@ -732,7 +445,7 @@ export function Pricing() {
                               <span className="font-semibold text-sm text-white">{item.title}</span>
                               <span className="text-xs font-display text-ember">{item.price}</span>
                             </div>
-                            <p className="text-xs text-white/55 leading-relaxed">{item.detail}</p>
+                            <p className={`text-xs text-white/55 leading-relaxed ${justify ? "text-justify hyphens-auto" : ""}`}>{item.detail}</p>
                           </div>
                         ))}
                       </div>

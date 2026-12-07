@@ -51,6 +51,9 @@
 }
 
 :root {
+  /* Page layout: horizontal gutter scales with viewport; content capped at --content-max */
+  --gutter: clamp(2rem, 8vw, 10rem);
+  --content-max: 1320px;
   --radius: 0.625rem;
   --ember: oklch(0.72 0.23 40);
   --ember-glow: oklch(0.78 0.24 45);
@@ -199,6 +202,13 @@
       filter: blur(30px);
     }
   }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
 }
 
 @utility text-ember {
@@ -386,4 +396,15 @@
   .scroll-cue-line::after, .status-dot { animation: none; }
   .hover-card, .hover-card::before, .hover-icon { transition: none; }
   .hover-card:hover { transform: none; }
+}
+
+/* Home page: justify body paragraphs, leaving centered/right-aligned blocks alone */
+.home-justify :is(p, .leading-relaxed):not(.text-center, .text-center *, .text-right, .text-right *) {
+  text-align: justify;
+  text-justify: inter-word;
+  /* Hyphenate long words at line ends so narrow columns don't get wide word gaps */
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  text-wrap: pretty;
 }

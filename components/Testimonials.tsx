@@ -28,16 +28,16 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto">
+    <section id="testimonials" className="relative py-20 md:py-24 container-page">
       {/* Background subtle radial glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,90,42,0.015),transparent_65%)] pointer-events-none" />
 
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 relative z-10">
         <div>
-          <div className="flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-6">
+          <div className="flex items-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-6">
             <span className="text-ember">(06)</span>
-            <span className="h-px w-8 bg-white/20" />
+            <span className="h-px w-8 bg-white/40" />
             <span>Testimonials</span>
           </div>
           <motion.h2
@@ -65,9 +65,9 @@ export function Testimonials() {
                 <Star key={i} className="w-3.5 h-3.5 fill-[#ff5a2a] text-[#ff5a2a]" />
               ))}
             </div>
-            <span className="text-[10px] font-mono tracking-wider uppercase text-white/60">5.0 Rating</span>
+            <span className="text-[10px] tabular-nums tracking-wider uppercase text-white/60">5.0 Rating</span>
           </div>
-          <span className="text-[9px] uppercase tracking-widest text-white/30 font-mono">Avg. Client Rating</span>
+          <span className="text-[9px] uppercase tracking-widest text-white/30 tabular-nums">Avg. Client Rating</span>
         </motion.div>
       </div>
 
@@ -92,7 +92,7 @@ export function Testimonials() {
                 <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center">
                   <Quote className="w-4 h-4 text-ember opacity-60 group-hover:rotate-12 transition-all duration-500" />
                 </div>
-                <span className="font-mono text-[10px] text-ember border border-ember/20 rounded-full px-3.5 py-1 bg-ember/[0.05] tracking-wider uppercase">
+                <span className="tabular-nums text-[10px] text-ember border border-ember/20 rounded-full px-3.5 py-1 bg-ember/[0.05] tracking-wider uppercase">
                   {t.result}
                 </span>
               </div>
@@ -114,7 +114,7 @@ export function Testimonials() {
               </div>
               <div>
                 <div className="font-medium text-sm text-white group-hover:text-ember transition-colors duration-300">{t.name}</div>
-                <div className="text-[9px] text-white/40 uppercase tracking-widest mt-0.5 font-mono">{t.role}</div>
+                <div className="text-[9px] text-white/40 uppercase tracking-widest mt-0.5 tabular-nums">{t.role}</div>
               </div>
             </div>
           </motion.div>

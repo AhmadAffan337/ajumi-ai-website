@@ -6,7 +6,8 @@ import { chatIndexSchema, type ChatIndex, type RetrievedChunk } from "./types";
 import { topK } from "./vector";
 
 export interface Retriever {
-  retrieve(query: string, k?: number): Promise<RetrievedChunk[]>;
+  /** Pass several phrasings of the same question to match chunks that fit any of them. */
+  retrieve(query: string | string[], k?: number): Promise<RetrievedChunk[]>;
 }
 
 export function createRetriever(index: Pick<ChatIndex, "chunks" | "model">, embedder: Embedder): Retriever {
@@ -18,8 +19,10 @@ export function createRetriever(index: Pick<ChatIndex, "chunks" | "model">, embe
   return {
     async retrieve(query, k = TOP_K) {
       if (index.chunks.length === 0) return [];
-      const [vector] = await embedder.embed([query], "query");
-      return topK(vector, index.chunks, k).map(({ item, score }) => ({
+      const queries = (Array.isArray(query) ? query : [query]).filter((q) => q.trim());
+      if (queries.length === 0) return [];
+      const vectors = await embedder.embed(queries, "query");
+      return topK(vectors, index.chunks, k).map(({ item, score }) => ({
         id: item.id,
         url: item.url,
         title: item.title,

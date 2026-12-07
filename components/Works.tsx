@@ -74,6 +74,7 @@ function WorkCard({
   imgHeight = "h-[220px]",
   showDesc = true,
   titleSize = "text-2xl md:text-3xl",
+  justify = false,
 }: {
   w: typeof works[0];
   i: number;
@@ -81,6 +82,7 @@ function WorkCard({
   imgHeight?: string;
   showDesc?: boolean;
   titleSize?: string;
+  justify?: boolean;
 }) {
   return (
     <motion.article
@@ -114,7 +116,7 @@ function WorkCard({
 
         {/* Year tag */}
         <div className="absolute top-8 left-8">
-          <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-white/55 bg-black/75 backdrop-blur-sm border border-white/10 px-2.5 py-1 rounded-full shadow-md">
+          <span className="tabular-nums text-[9px] uppercase tracking-[0.25em] text-white/55 bg-black/75 backdrop-blur-sm border border-white/10 px-2.5 py-1 rounded-full shadow-md">
             {w.year}
           </span>
         </div>
@@ -146,7 +148,7 @@ function WorkCard({
         <p className="text-white/30 text-[11px] mt-0.5 tracking-wide">{w.sub}</p>
 
         {showDesc && (
-          <p className="mt-3 text-white/50 text-sm leading-relaxed line-clamp-2 flex-1">{w.desc}</p>
+          <p className={`mt-3 text-white/50 text-sm leading-relaxed line-clamp-2 flex-1 ${justify ? "text-justify hyphens-auto" : ""}`}>{w.desc}</p>
         )}
 
         {/* Stat */}
@@ -162,18 +164,18 @@ function WorkCard({
   );
 }
 
-export function Works() {
+export function Works({ justify = false }: { justify?: boolean } = {}) {
   const [big, medium, ...smalls] = works;
 
   return (
-    <section id="works" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto">
+    <section id="works" className="relative py-20 md:py-24 container-page">
       {/* Header */}
       <div className="flex flex-col items-center text-center max-w-4xl mx-auto gap-6 mb-16">
-        <div className="flex items-center justify-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-2">
+        <div className="flex items-center justify-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-2">
           <span className="text-ember">(03)</span>
-          <span className="h-px w-8 bg-white/20" />
+          <span className="h-px w-8 bg-white/40" />
           <span>Our Work</span>
-          <span className="h-px w-8 bg-white/20" />
+          <span className="h-px w-8 bg-white/40" />
         </div>
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -203,6 +205,7 @@ export function Works() {
           imgHeight="h-[360px]"
           titleSize="text-3xl md:text-4xl"
           showDesc={true}
+          justify={justify}
         />
         <WorkCard
           w={medium}
@@ -210,6 +213,7 @@ export function Works() {
           imgHeight="h-[360px]"
           titleSize="text-3xl md:text-4xl"
           showDesc={true}
+          justify={justify}
         />
       </div>
 

@@ -17,6 +17,7 @@ export default function PricingPage() {
 
   return (
     <PageShell
+      titleClassName="text-[clamp(2.5rem,5vw,5rem)]"
       eyebrow="Pricing"
       title={<>Simple, <span className="text-ember italic">flexible</span> plans.</>}
       intro="Clear monthly plans built for return on investment. Every plan includes dedicated specialists, accurate ad tracking and plain-English revenue reporting."
@@ -27,9 +28,9 @@ export default function PricingPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <Pricing />
-      <Contact />
-      <CTABanner />
+      <Pricing justify />
+      <Contact justify />
+      <CTABanner justify />
     </PageShell>
   );
 }

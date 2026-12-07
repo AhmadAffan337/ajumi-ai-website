@@ -46,14 +46,14 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function Services() {
   return (
-    <section id="services" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto">
+    <section id="services" className="relative py-20 md:py-24 container-page">
       {/* Header row */}
       <div className="flex flex-col items-center text-center max-w-4xl mx-auto gap-6 mb-16">
-        <div className="flex items-center justify-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-2">
+        <div className="flex items-center justify-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-2">
           <span className="text-ember">(02)</span>
-          <span className="h-px w-8 bg-white/20" />
+          <span className="h-px w-8 bg-white/40" />
           <span>Our Services</span>
-          <span className="h-px w-8 bg-white/20" />
+          <span className="h-px w-8 bg-white/40" />
         </div>
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -91,7 +91,7 @@ export function Services() {
               className="group flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-4 sm:gap-6 py-8 md:py-10 border-b border-white/[0.08] hover:bg-white/[0.015] transition-colors duration-300 rounded-sm px-2"
             >
               {/* Number */}
-              <div className="sm:col-span-1 text-xs text-white/30 tracking-widest font-mono">{s.n}</div>
+              <div className="sm:col-span-1 text-sm md:text-base font-semibold text-white/80 tracking-widest tabular-nums">{s.n}</div>
 
               {/* Title */}
               <div className="sm:col-span-4 font-display text-2xl sm:text-3xl md:text-4xl tracking-tight group-hover:text-ember transition-colors duration-400">
@@ -101,7 +101,7 @@ export function Services() {
               {/* Tags */}
               <div className="sm:col-span-3 flex flex-wrap gap-2">
                 {s.tags.map((tag) => (
-                  <span key={tag} className="text-[9px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-white/10 text-white/35">
+                  <span key={tag} className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.12em] px-3 py-1.5 rounded-full border border-white/25 text-white/85">
                     {tag}
                   </span>
                 ))}

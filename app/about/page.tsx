@@ -16,6 +16,7 @@ export default function AboutPage() {
 
   return (
     <PageShell
+      titleClassName="text-[clamp(2.5rem,5vw,5rem)]"
       eyebrow="About Us"
       title={<>The studio behind <span className="text-ember italic">the growth</span>.</>}
       intro="We are a senior team of technical SEO architects, performance media buyers, content strategists, and analytics engineers — helping ambitious brands scale compounding online revenue."
@@ -26,8 +27,8 @@ export default function AboutPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <About />
-      <CTABanner />
+      <About justify hideLabel />
+      <CTABanner justify />
     </PageShell>
   );
 }

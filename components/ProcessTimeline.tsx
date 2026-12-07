@@ -65,7 +65,7 @@ export function ProcessTimeline() {
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 70%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
   return (
-    <section className="relative py-20 md:py-28 px-8 md:px-14 max-w-[1500px] mx-auto">
+    <section className="relative py-20 md:py-28 container-page">
       {/* Background */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,90,42,0.04),transparent_70%)] pointer-events-none" />
       
@@ -78,9 +78,9 @@ export function ProcessTimeline() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: EASE.premium }}
           >
-            <div className="flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
+            <div className="flex items-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-8">
               <span className="text-ember">(04)</span>
-              <span className="h-px w-8 bg-white/20" />
+              <span className="h-px w-8 bg-white/40" />
               <span>How We Work</span>
             </div>
             <h2 className="font-display text-[clamp(2.5rem,5.5vw,6rem)] leading-[0.95] tracking-tight mb-6">

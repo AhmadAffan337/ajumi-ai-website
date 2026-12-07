@@ -9,6 +9,7 @@
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { retrieveRelevant } from "@/lib/chatbot/answer";
 import { MIN_SCORE, TOP_K } from "@/lib/chatbot/config";
 import { localEmbedder } from "@/lib/chatbot/embedder";
 import { createRetriever, INDEX_PATH } from "@/lib/chatbot/retriever";
@@ -27,9 +28,8 @@ async function main() {
 
   let passed = 0;
   for (const c of cases) {
-    const results = await retriever.retrieve(c.question, TOP_K);
-    const top = results[0]?.score ?? 0;
-    const relevant = results.filter((r) => r.score >= MIN_SCORE);
+    // Same retrieval path as the live chatbot (query expansion + concept re-ranking).
+    const { relevant, topScore: top } = await retrieveRelevant([{ role: "user", content: c.question }], retriever);
 
     const ok =
       c.expect.length === 0
@@ -37,7 +37,7 @@ async function main() {
         : relevant.some((r) => c.expect.some((e) => r.url === e || r.url.startsWith(e + "/")));
 
     if (ok) passed++;
-    const got = [...new Set(results.map((r) => `${r.url} ${r.score.toFixed(2)}`))].slice(0, 3).join(", ");
+    const got = [...new Set(relevant.map((r) => `${r.url} ${r.score.toFixed(2)}`))].slice(0, 3).join(", ") || "nothing above MIN_SCORE";
     console.log(`${ok ? "PASS" : "FAIL"}  top=${top.toFixed(2)}  ${c.question}`);
     if (!ok) console.log(`      expected ${c.expect.length ? c.expect.join(" | ") : "no match"}; got ${got}`);
   }

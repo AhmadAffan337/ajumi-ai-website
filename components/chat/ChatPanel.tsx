@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUp, X } from "lucide-react";
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MAX_HISTORY_MESSAGES, MAX_QUESTION_CHARS, SITE_NAME } from "@/lib/chatbot/config";
-import { parseEvent, type ChatMessage, type Source } from "@/lib/chatbot/protocol";
+import { parseEvent, toPlainText, type ChatMessage, type Source } from "@/lib/chatbot/protocol";
 import { SUGGESTED_QUESTIONS } from "@/lib/chatbot/suggested-questions";
 
 type UIMessage = ChatMessage & {
@@ -19,19 +19,26 @@ const NETWORK_ERROR = "Sorry, something went wrong. Please try again, or reach o
 
 let nextId = 1;
 
-export default function ChatPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+export type QueuedQuestion = { id: number; text: string };
+
+type ChatPanelProps = {
+  open: boolean;
+  onClose: () => void;
+  /** Question typed into the launcher bar; sent once per distinct id. */
+  queued: QueuedQuestion | null;
+  onBusyChange: (busy: boolean) => void;
+};
+
+export default function ChatPanel({ open, onClose, queued, onBusyChange }: ChatPanelProps) {
   const [messages, setMessages] = useState<UIMessage[]>([]);
-  const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const handledIdRef = useRef<number | null>(null);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  useEffect(() => {
-    if (open) inputRef.current?.focus();
-  }, [open]);
+  useEffect(() => onBusyChange(busy), [busy, onBusyChange]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -63,7 +70,6 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
       while (history.length && history[0].role !== "user") history.shift();
 
       setMessages((all) => [...all, userMessage, { id: replyId, role: "assistant", content: "", status: "streaming" }]);
-      setInput("");
       setBusy(true);
 
       const controller = new AbortController();
@@ -112,11 +118,18 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         if (!controller.signal.aborted) updateMessage(replyId, () => ({ content: NETWORK_ERROR, status: "error" }));
       } finally {
         setBusy(false);
-        inputRef.current?.focus();
       }
     },
     [busy, messages]
   );
+
+  // Send questions submitted from the launcher bar. The id guard means each one goes out exactly once,
+  // even though this effect re-runs whenever `send` changes (and twice on mount under StrictMode).
+  useEffect(() => {
+    if (!queued || handledIdRef.current === queued.id) return;
+    handledIdRef.current = queued.id;
+    send(queued.text);
+  }, [queued, send]);
 
   const showSuggestions = !messages.some((m) => m.role === "user");
 
@@ -126,11 +139,13 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
       aria-label={`${SITE_NAME} chat assistant`}
       aria-hidden={!open}
       className={cn(
-        "fixed z-[60] flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b]/95 backdrop-blur-xl",
-        "shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-all duration-200",
-        "inset-x-3 bottom-[calc(10rem+env(safe-area-inset-bottom))] h-[min(65vh,560px)]",
-        "md:inset-x-auto md:right-6 md:bottom-24 md:w-[390px] md:h-[min(70vh,600px)]",
-        open ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-3 invisible"
+        // Anchored to the launcher bar: sits right above it, same right edge and width, and grows up out of it.
+        "absolute bottom-[calc(100%+0.5rem)] inset-x-0 md:inset-x-auto md:right-0 md:w-[390px]",
+        "h-[min(60vh,520px)] md:h-[min(70vh,600px)]",
+        "flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0b]/95 backdrop-blur-xl",
+        "shadow-[0_20px_60px_rgba(0,0,0,0.6)] origin-bottom-right transition-[opacity,transform,visibility] duration-200 ease-out",
+        "motion-reduce:transition-none",
+        open ? "pointer-events-auto opacity-100 translate-y-0 scale-100" : "pointer-events-none invisible opacity-0 translate-y-2 scale-95"
       )}
     >
       <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
@@ -170,7 +185,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         {messages.map((m) => (
           <div key={m.id} className="space-y-1.5">
             <Bubble role={m.role} error={m.status === "error"}>
-              {m.content || (m.status === "streaming" ? <TypingDots /> : null)}
+              {m.content ? (m.role === "assistant" ? toPlainText(m.content) : m.content) : m.status === "streaming" ? <TypingDots /> : null}
             </Bubble>
             {m.role === "assistant" && m.status !== "streaming" && m.sources && m.sources.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pl-1">
@@ -191,38 +206,6 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         ))}
       </div>
 
-      <form
-        className="flex items-end gap-2 p-3 border-t border-white/10"
-        onSubmit={(e) => {
-          e.preventDefault();
-          send(input);
-        }}
-      >
-        <textarea
-          ref={inputRef}
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              send(input);
-            }
-          }}
-          rows={1}
-          maxLength={MAX_QUESTION_CHARS}
-          placeholder="Ask a question…"
-          aria-label="Your question"
-          className="flex-1 resize-none max-h-28 rounded-xl bg-white/[0.05] border border-white/10 px-3 py-2.5 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-ember/60"
-        />
-        <button
-          type="submit"
-          disabled={busy || !input.trim()}
-          aria-label="Send"
-          className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-ember text-black disabled:opacity-40"
-        >
-          <ArrowUp className="w-4 h-4" />
-        </button>
-      </form>
     </div>
   );
 }

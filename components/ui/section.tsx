@@ -25,7 +25,7 @@ export function Section({
     <section 
       id={id}
       className={cn(
-        "relative px-8 md:px-14 max-w-[1500px] mx-auto",
+        "relative container-page",
         sizeVariants[size],
         className
       )}
@@ -43,9 +43,9 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ index, title, className }: SectionHeaderProps) {
   return (
-    <div className={cn("flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-8", className)}>
+    <div className={cn("flex items-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-8", className)}>
       <span className="text-ember">({index})</span>
-      <span className="h-px w-8 bg-white/20" />
+      <span className="h-px w-8 bg-white/40" />
       <span>{title}</span>
     </div>
   );

@@ -62,7 +62,12 @@ export function chunkPage(
   return chunks.filter((c) => c.text.length >= dropBelow);
 }
 
-/** Text that gets embedded: page title gives the chunk context it may not state itself. */
-export function embeddingInput(chunk: Pick<TextChunk, "title" | "text">): string {
-  return `${chunk.title}\n${chunk.text}`;
+/**
+ * Text that gets embedded: page title and section heading give the chunk context it may not
+ * state itself (the second half of a split "SEO pricing" section no longer contains its heading).
+ */
+export function embeddingInput(chunk: Pick<TextChunk, "title" | "text"> & { section?: string }): string {
+  const { title, section, text } = chunk;
+  const heading = section && section !== title && !text.startsWith(section) ? `${section}\n` : "";
+  return `${title}\n${heading}${text}`;
 }

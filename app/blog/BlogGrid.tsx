@@ -8,7 +8,7 @@ import { blogPosts as posts } from "@/lib/blog-posts";
 
 export function BlogGrid() {
   return (
-    <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+    <section className="container-page pb-32">
       <div className="grid md:grid-cols-3 gap-x-6 gap-y-16">
         {posts.map((p, i) => (
           <Link
@@ -38,7 +38,7 @@ export function BlogGrid() {
             </motion.div>
             <div className="mt-6 text-xs uppercase tracking-widest text-white/40">{p.date}</div>
             <h3 className="mt-3 font-display text-2xl leading-snug group-hover:text-ember transition-colors">{p.title}</h3>
-            <p className="mt-2 text-white/55 text-sm leading-relaxed">{p.excerpt}</p>
+            <p className="mt-2 text-white/55 text-sm leading-relaxed text-justify hyphens-auto">{p.excerpt}</p>
           </Link>
         ))}
       </div>

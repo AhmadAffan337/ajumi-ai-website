@@ -56,10 +56,10 @@ const faqs = [
   },
 ];
 
-export function Contact() {
+export function Contact({ justify = false }: { justify?: boolean } = {}) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="contact" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto">
+    <section id="contact" className="relative py-20 md:py-24 container-page">
       <div className="grid md:grid-cols-2 gap-16">
         <div className="md:sticky md:top-28 md:self-start">
           <motion.h2
@@ -73,7 +73,7 @@ export function Contact() {
           </motion.h2>
           <div className="mt-10 p-8 rounded-lg border border-white/10 bg-white/[0.02]">
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-white/50 mb-4"><span className="status-dot" aria-hidden />Quick Support</div>
-            <p className="text-white/60 leading-relaxed">
+            <p className={`text-white/60 leading-relaxed ${justify ? "text-justify hyphens-auto" : ""}`}>
               Missing calls, getting too few leads, or not sure your ad spend is working?
               Tell us what's going on and we'll show you what to fix first.
             </p>
@@ -113,13 +113,13 @@ export function Contact() {
         </div>
 
         <div>
-          <div className="flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-6">
-            <span className="text-ember">(09)</span>
-            <span className="h-px w-8 bg-white/20" />
+          <div className="flex items-center gap-4 text-base md:text-lg uppercase tracking-[0.2em] text-ember font-bold mb-6">
+            <span>(09)</span>
+            <span className="h-px w-8 bg-ember/50" />
             <span>FAQs</span>
           </div>
           <h3 className="font-display text-3xl md:text-4xl leading-tight tracking-tight">Frequently asked questions</h3>
-          <p className="mt-4 text-white/55 max-w-md">Quick answers to the most common questions about our services, process and collaboration.</p>
+          <p className={`mt-4 text-white/55 max-w-md ${justify ? "text-justify hyphens-auto" : ""}`}>Quick answers to the most common questions about our services, process and collaboration.</p>
 
           <div className="mt-10 border-t border-white/10">
             {faqs.map((f, i) => (
@@ -142,7 +142,7 @@ export function Contact() {
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-6 pr-14 text-white/60 leading-relaxed">{f.a}</p>
+                      <p className={`pb-6 pr-14 text-white/60 leading-relaxed ${justify ? "text-justify hyphens-auto" : ""}`}>{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

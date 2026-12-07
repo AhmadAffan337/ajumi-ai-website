@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, MessageCircle, MessageSquareText } from "lucide-react";
+import { Phone, MessageCircle, MessageSquareText, Sparkles, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useChat } from "@/components/chat/ChatProvider";
 import { TEL_HREF, SMS_HREF, WHATSAPP_HREF } from "@/lib/contact";
 
 /** Sticky bottom bar shown on phones only, so the next step is always one tap away. */
 export function MobileCTABar() {
   const pathname = usePathname();
+  const { open: chatOpen, toggleChat } = useChat();
   if (pathname.startsWith("/seo-manager")) return null;
 
   const iconBtn =
@@ -24,6 +27,15 @@ export function MobileCTABar() {
       >
         Book a Call
       </Link>
+      <button
+        type="button"
+        onClick={toggleChat}
+        aria-label={chatOpen ? "Close chat" : "Ask our AI assistant"}
+        aria-expanded={chatOpen}
+        className={cn(iconBtn, chatOpen && "border-ember/60 text-ember")}
+      >
+        {chatOpen ? <X className="w-5 h-5" /> : <Sparkles className="w-5 h-5" />}
+      </button>
       <a href={TEL_HREF} aria-label="Call us" className={iconBtn}>
         <Phone className="w-5 h-5" />
       </a>

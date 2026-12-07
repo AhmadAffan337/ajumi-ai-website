@@ -2,11 +2,20 @@
 
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 import { CTAButton } from "./CTAButton";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export function CTABanner() {
+interface CTABannerProps {
+  justify?: boolean;
+  /** Custom heading; defaults to "Ready to scale market share?". */
+  title?: ReactNode;
+  /** Custom supporting text. */
+  text?: string;
+}
+
+export function CTABanner({ justify = false, title, text }: CTABannerProps = {}) {
   const router = useRouter();
 
   const handleStartProject = () => {
@@ -18,8 +27,8 @@ export function CTABanner() {
   };
 
   return (
-    <section id="cta" className="relative py-20 md:py-24 px-8 md:px-14">
-      <div className="max-w-[1500px] mx-auto">
+    <section id="cta" className="relative py-20 md:py-24">
+      <div className="container-page">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -45,9 +54,9 @@ export function CTABanner() {
           />
 
           <div className="relative z-10">
-            <div className="flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
+            <div className="flex items-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-8">
               <span className="text-ember">(05)</span>
-              <span className="h-px w-8 bg-white/20" />
+              <span className="h-px w-8 bg-white/40" />
               <span>Let's Work Together</span>
             </div>
 
@@ -60,18 +69,23 @@ export function CTABanner() {
                   transition={{ duration: 1.1, delay: 0.1, ease: EASE }}
                   className="font-display text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.98] tracking-tight"
                 >
-                  Ready to scale
-                  <br />
-                  <span className="shine-text italic">market share?</span>
+                  {title ?? (
+                    <>
+                      Ready to scale
+                      <br />
+                      <span className="shine-text italic">market share?</span>
+                    </>
+                  )}
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 1, delay: 0.2, ease: EASE }}
-                  className="mt-6 max-w-xl text-white/65 leading-relaxed text-base md:text-lg font-light"
+                  className={`mt-6 max-w-xl text-white/65 leading-relaxed text-base md:text-lg font-light ${justify ? "text-justify hyphens-auto" : ""}`}
                 >
-                  Book a free growth strategy audit with our technical SEO architects and performance media buying team to unlock your next level of compounding online revenue.
+                  {text ??
+                    "Book a free growth strategy audit with our technical SEO architects and performance media buying team to unlock your next level of compounding online revenue."}
                 </motion.p>
               </div>
 

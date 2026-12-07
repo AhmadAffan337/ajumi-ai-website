@@ -7,10 +7,10 @@ import { blogPosts } from "@/lib/blog-posts";
 
 export function Blog() {
   return (
-    <section id="blog" className="relative py-20 md:py-24 px-8 md:px-14 max-w-[1500px] mx-auto">
-      <div className="flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
+    <section id="blog" className="relative py-20 md:py-24 container-page">
+      <div className="flex items-center gap-4 text-sm md:text-base uppercase tracking-[0.2em] text-white/85 font-semibold mb-8">
         <span className="text-ember">(08)</span>
-        <span className="h-px w-8 bg-white/20" />
+        <span className="h-px w-8 bg-white/40" />
         <span>Journal</span>
       </div>
       <div className="flex flex-wrap items-end justify-between gap-6">

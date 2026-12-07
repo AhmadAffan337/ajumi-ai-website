@@ -94,7 +94,7 @@ export function ContactForm() {
   const sending = status === "sending";
 
   return (
-    <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32 grid md:grid-cols-5 gap-12">
+    <section className="container-page pb-32 grid md:grid-cols-5 gap-12">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}

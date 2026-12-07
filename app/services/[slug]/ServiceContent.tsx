@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Check, ArrowUpRight, HelpCircle, Award, Target, Layers, Stethoscope, Scale, DollarSign, Building2, HardHat, Factory, Truck, ShoppingBag, Briefcase, GraduationCap, UtensilsCrossed, Megaphone, Code2, Wrench, Heart, MapPin } from "lucide-react";
+import { Check, ArrowUpRight, HelpCircle, Award, Target, Layers, Stethoscope, Scale, DollarSign, Building2, HardHat, Factory, Truck, ShoppingBag, Briefcase, GraduationCap, UtensilsCrossed, Megaphone, Code2, Wrench, Heart, MapPin, Ship, Plane, ShieldCheck } from "lucide-react";
 import { CTAButton } from "@/components/CTAButton";
 
 type ServiceDetail = {
@@ -46,7 +46,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
   return (
     <>
       {/* Overview & Key Features Section */}
-      <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-24 grid md:grid-cols-2 gap-16 items-start">
+      <section className="container-page pb-24 grid md:grid-cols-2 gap-16 items-start">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -59,7 +59,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
             </h3>
           )}
           {detail.overviewText && (
-            <p className="text-white/70 text-lg leading-relaxed mb-8">
+            <p className="text-white/70 text-lg leading-relaxed mb-8 text-justify hyphens-auto">
               {detail.overviewText}
             </p>
           )}
@@ -121,7 +121,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
                 {detail.caseStudy.metric}
               </div>
               <h4 className="text-lg font-semibold text-white/90 mb-2">{detail.caseStudy.title}</h4>
-              <p className="text-white/60 text-sm leading-relaxed">{detail.caseStudy.desc}</p>
+              <p className="text-white/60 text-sm leading-relaxed text-justify hyphens-auto">{detail.caseStudy.desc}</p>
             </div>
           )}
         </motion.div>
@@ -129,7 +129,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* KPI Performance Metrics */}
       {detail.kpis && detail.kpis.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-24">
+        <section className="container-page pb-24">
           <div className="p-8 md:p-12 rounded-2xl bg-gradient-to-br from-white/[0.04] to-white/[0.01] border border-white/10 grid grid-cols-2 md:grid-cols-4 gap-8">
             {detail.kpis.map((kpi, idx) => (
               <motion.div
@@ -150,7 +150,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Strategic Approach Deep-Dive Section */}
       {detail.strategicApproach && detail.strategicApproach.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-4">Why Choose Us</div>
           <h3 className="font-display text-3xl md:text-5xl mb-12 text-white">
             {detail.strategicApproach.length > 3
@@ -167,9 +167,9 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
                 transition={{ duration: 0.8, delay: idx * 0.1 }}
                 className="p-8 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/10 relative hover:border-ember/30 transition-colors"
               >
-                <div className="text-ember font-mono text-xs uppercase tracking-widest mb-4">0{idx + 1}</div>
+                <div className="text-ember tabular-nums text-xs uppercase tracking-widest mb-4">0{idx + 1}</div>
                 <h4 className="font-display text-2xl text-white mb-4">{pillar.title}</h4>
-                <p className="text-white/60 text-sm md:text-base leading-relaxed">{pillar.desc}</p>
+                <p className="text-white/60 text-sm md:text-base leading-relaxed text-justify hyphens-auto">{pillar.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -178,7 +178,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Core Deliverables Breakdown */}
       {detail.deliverables && detail.deliverables.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-4 flex items-center gap-2">
             <Layers className="w-4 h-4 text-ember" /> Key Deliverables & Artifacts
           </div>
@@ -194,7 +194,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
                 className="p-8 rounded-xl bg-white/[0.02] border border-white/10 hover:border-ember/30 transition-all"
               >
                 <div className="text-ember font-display text-xl mb-3 font-semibold">0{idx + 1}. {item.title}</div>
-                <p className="text-white/65 text-base leading-relaxed">{item.desc}</p>
+                <p className="text-white/65 text-base leading-relaxed text-justify hyphens-auto">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -203,7 +203,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Technologies & Tools Stack Grid */}
       {detail.techStack && detail.techStack.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-4">Tooling Ecosystem</div>
           <h3 className="font-display text-3xl md:text-5xl mb-12 text-white">Platforms & Technologies We Utilize</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
@@ -222,7 +222,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Comparative Analysis: Us vs Traditional Agencies */}
       {detail.comparisonTable && detail.comparisonTable.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-4">The Differentiator</div>
           <h3 className="font-display text-3xl md:text-5xl mb-12 text-white">Ajumi AI vs. Legacy Agencies</h3>
           <div className="rounded-2xl border border-white/10 overflow-hidden bg-white/[0.01]">
@@ -247,15 +247,15 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Dedicated Team Specialists Pod */}
       {detail.teamExpertise && detail.teamExpertise.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-4">Domain Leadership</div>
           <h3 className="font-display text-3xl md:text-5xl mb-12 text-white">Your Dedicated Execution Pod</h3>
           <div className="grid md:grid-cols-3 gap-8">
             {detail.teamExpertise.map((member, idx) => (
               <div key={idx} className="p-8 rounded-2xl bg-white/[0.02] border border-white/10">
-                <div className="text-xs uppercase tracking-widest text-ember font-mono font-semibold mb-2">{member.experience} Experience</div>
+                <div className="text-xs uppercase tracking-widest text-ember tabular-nums font-semibold mb-2">{member.experience} Experience</div>
                 <h4 className="font-display text-2xl text-white mb-3">{member.role}</h4>
-                <p className="text-white/60 text-sm leading-relaxed">{member.bio}</p>
+                <p className="text-white/60 text-sm leading-relaxed text-justify hyphens-auto">{member.bio}</p>
               </div>
             ))}
           </div>
@@ -263,7 +263,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
       )}
 
       {/* Execution Methodology & Process */}
-      <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+      <section className="container-page pb-32">
         <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-4">Methodology</div>
         <h3 className="font-display text-3xl md:text-5xl mb-12 text-white">How We Execute</h3>
         <div className="grid md:grid-cols-4 gap-8">
@@ -276,9 +276,9 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
               transition={{ duration: 0.8, delay: i * 0.1 }}
               className="border-t border-white/10 pt-6 group hover:border-ember transition-colors"
             >
-              <div className="text-ember text-sm tracking-widest font-mono font-bold">{p.n}</div>
+              <div className="text-ember text-sm tracking-widest tabular-nums font-bold">{p.n}</div>
               <h4 className="font-display text-2xl mt-3 text-white group-hover:text-ember transition-colors">{p.t}</h4>
-              <p className="text-white/55 mt-3 text-sm leading-relaxed">{p.d}</p>
+              <p className="text-white/55 mt-3 text-sm leading-relaxed text-justify hyphens-auto">{p.d}</p>
             </motion.div>
           ))}
         </div>
@@ -286,12 +286,12 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Service Tiers & Engagement Models */}
       {detail.tiers && detail.tiers.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-4 flex items-center gap-2">
             <Check className="w-4 h-4 text-ember" /> Service Investment Tiers
           </div>
           <h3 className="font-display text-3xl md:text-5xl mb-4 text-white">Select Your Engagement Level</h3>
-          <p className="text-white/60 text-lg mb-12 max-w-2xl">Flexible scope options tailored for growing startups, scaling mid-market brands, and enterprise clients.</p>
+          <p className="text-white/60 text-lg mb-12 max-w-2xl text-justify hyphens-auto">Flexible scope options tailored for growing startups, scaling mid-market brands, and enterprise clients.</p>
           <div className="grid md:grid-cols-3 gap-8">
             {detail.tiers.map((tier, idx) => (
               <motion.div
@@ -314,7 +314,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
                 <div>
                   <div className="text-xs uppercase tracking-widest text-white/50 mb-2">{tier.name}</div>
                   <div className="font-display text-3xl font-bold text-white mb-3">{tier.price}</div>
-                  <p className="text-white/60 text-sm mb-6 leading-relaxed">{tier.desc}</p>
+                  <p className="text-white/60 text-sm mb-6 leading-relaxed text-justify hyphens-auto">{tier.desc}</p>
                   <div className="border-t border-white/10 pt-6 mb-8">
                     <div className="text-xs font-semibold uppercase tracking-wider text-white/40 mb-4">Included Scope:</div>
                     <ul className="space-y-3">
@@ -345,12 +345,12 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* SLA & Partnership Guarantees */}
       {detail.guarantees && detail.guarantees.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="p-8 md:p-12 rounded-2xl bg-gradient-to-r from-ember/10 via-white/[0.03] to-transparent border border-ember/30 grid md:grid-cols-3 gap-8">
             {detail.guarantees.map((guarantee, idx) => (
               <div key={idx} className="space-y-2">
                 <div className="text-ember font-display text-2xl font-semibold">{guarantee.title}</div>
-                <p className="text-white/65 text-sm leading-relaxed">{guarantee.desc}</p>
+                <p className="text-white/65 text-sm leading-relaxed text-justify hyphens-auto">{guarantee.desc}</p>
               </div>
             ))}
           </div>
@@ -359,14 +359,14 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Industries We Serve */}
       {detail.industries && detail.industries.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
             <div>
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-ember font-semibold mb-4">
                 <Briefcase className="w-4 h-4" /> Industries We Serve
               </div>
               <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">
-                Industries We Automate<br className="hidden md:block" /> Across the US
+                Industries We Automate<br className="hidden md:block" /> Across the Globe
               </h3>
             </div>
             <p className="text-white/45 text-sm max-w-xs leading-relaxed md:text-right">
@@ -382,7 +382,15 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
                 Factory, Truck, ShoppingBag, Briefcase, GraduationCap,
                 UtensilsCrossed, Megaphone, Code2, Wrench, Heart,
               ];
-              const Icon = icons[idx % icons.length];
+              const Icon = /yacht|marine/i.test(industry)
+                ? Ship
+                : /aviation/i.test(industry)
+                  ? Plane
+                  : /manufactur/i.test(industry)
+                    ? Factory
+                    : /insurance/i.test(industry)
+                      ? ShieldCheck
+                      : icons[idx % icons.length];
               const isLastRow =
                 idx >= detail.industries!.length - (detail.industries!.length % 3 === 0 ? 3 : detail.industries!.length % 3);
               const col = idx % 3;
@@ -401,7 +409,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
                   ].join(" ")}
                 >
                   {/* Index number */}
-                  <span className="font-mono text-xs text-white/20 group-hover:text-ember/60 transition-colors duration-300 w-6 flex-shrink-0 text-right">
+                  <span className="tabular-nums text-xs text-white/20 group-hover:text-ember/60 transition-colors duration-300 w-6 flex-shrink-0 text-right">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
 
@@ -429,7 +437,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Locations We Serve */}
       {detail.locations && detail.locations.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32 overflow-hidden">
+        <section className="container-page pb-32 overflow-hidden">
           <div className="relative rounded-3xl border border-white/[0.08] overflow-hidden">
 
             {/* Background layers */}
@@ -451,10 +459,10 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
                 <MapPin className="w-4 h-4" /> Service Coverage
               </div>
               <h3 className="font-display text-3xl md:text-4xl mb-3 text-white leading-tight">
-                Supporting Businesses Across the US
+                Supporting Businesses Across the Globe
               </h3>
-              <p className="text-white/45 text-base mb-10 max-w-xl leading-relaxed">
-                AI Workflow Automation delivered to every major commercial hub throughout the US.
+              <p className="text-white/45 text-base mb-10 max-w-xl leading-relaxed text-justify hyphens-auto">
+                AI Workflow Automation delivered to every major commercial hub across the globe.
               </p>
 
               {/* Location pills */}
@@ -508,7 +516,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
 
       {/* Frequently Asked Questions */}
       {detail.faqs && detail.faqs.length > 0 && (
-        <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+        <section className="container-page pb-32">
           <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-4 flex items-center gap-2">
             <HelpCircle className="w-4 h-4 text-ember" /> Clarity & Expectations
           </div>
@@ -526,7 +534,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
                 <h4 className="font-display text-xl text-white mb-3 flex items-start gap-3">
                   <span className="text-ember font-sans font-semibold">Q.</span> {faq.q}
                 </h4>
-                <p className="text-white/60 leading-relaxed text-sm md:text-base pl-7">{faq.a}</p>
+                <p className="text-white/60 leading-relaxed text-sm md:text-base pl-7 text-justify hyphens-auto">{faq.a}</p>
               </motion.div>
             ))}
           </div>
@@ -534,7 +542,7 @@ export function ServiceContent({ detail, others, allDetails }: ServiceContentPro
       )}
 
       {/* Related Services */}
-      <section className="px-8 md:px-14 max-w-[1500px] mx-auto pb-24 border-t border-white/10 pt-20">
+      <section className="container-page pb-24 border-t border-white/10 pt-20">
         <div className="text-xs uppercase tracking-[0.25em] text-white/50 mb-6">Explore complementary services</div>
         <div className="grid md:grid-cols-3 gap-6">
           {others.map((s) => {

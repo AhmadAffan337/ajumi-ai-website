@@ -384,6 +384,7 @@ export default async function BlogDetailPage({
 
   return (
     <PageShell
+      titleClassName="text-[clamp(2.5rem,5vw,5rem)]"
       eyebrow={article.category}
       title={
         <>
@@ -401,7 +402,7 @@ export default async function BlogDetailPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <div className="px-8 md:px-14 max-w-[1500px] mx-auto pb-32">
+      <div className="container-page pb-32">
         {/* Back Link */}
         <Link
           href="/blog"
@@ -441,7 +442,7 @@ export default async function BlogDetailPage({
             </div>
 
             {/* Content Rendering */}
-            <article className="prose prose-invert prose-orange max-w-none text-white/75 leading-relaxed">
+            <article className="prose prose-invert prose-orange max-w-none text-white/75 leading-relaxed text-justify hyphens-auto">
               {article.content}
             </article>
           </div>
@@ -471,7 +472,7 @@ export default async function BlogDetailPage({
           </div>
         </div>
       </div>
-      <CTABanner />
+      <CTABanner justify />
     </PageShell>
   );
 }

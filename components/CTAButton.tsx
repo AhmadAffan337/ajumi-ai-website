@@ -30,7 +30,7 @@ export function CTAButton({ children, variant = "primary", onClick, type, disabl
       transition={{ type: "spring", stiffness: 200, damping: 20 }}
       className={`${base} ${styles} disabled:opacity-60 disabled:cursor-not-allowed`}
     >
-      <span className="relative z-10">{children}</span>
+      <span className="relative z-10 whitespace-nowrap">{children}</span>
       <span className={`relative z-10 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full transition-all duration-500 group-hover:rotate-45 ${variant === "primary" ? "bg-black/10 group-hover:bg-white/20" : "bg-white/10 group-hover:bg-white/20"}`}>
         <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
       </span>

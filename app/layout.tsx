@@ -6,8 +6,11 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { ClientOnly } from "@/components/ClientOnly";
 import { MobileCTABar } from "@/components/MobileCTABar";
 import { ChatLauncher } from "@/components/chat/ChatLauncher";
+import { ChatProvider } from "@/components/chat/ChatProvider";
 
-const urbanist = Urbanist({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-urbanist", display: "swap" });
+// Variable font: every weight (100–900) plus a true italic, so font-light/font-black
+// and the italic accent words render in Urbanist instead of browser-synthesized faces.
+const urbanist = Urbanist({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-urbanist", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ajumiai.com"),
@@ -42,8 +45,10 @@ export default function RootLayout({
           <CustomCursor />
         </ClientOnly>
         {children}
-        <MobileCTABar />
-        <ChatLauncher />
+        <ChatProvider>
+          <MobileCTABar />
+          <ChatLauncher />
+        </ChatProvider>
       </body>
     </html>
   );
