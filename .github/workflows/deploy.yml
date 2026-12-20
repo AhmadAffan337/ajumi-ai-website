@@ -1,0 +1,211 @@
+name: Build, test and deploy to Namecheap
+
+# Pull requests: build + test only (never deploys).
+# Push to main / manual run: build + test, then deploy ajumiai.com on Namecheap Stellar Plus.
+#
+# Why the build happens here: the shared host cannot run `next build`
+# (it runs out of memory), so CI builds and uploads the finished `.next` folder.
+#
+# One secret is required: SSH_PRIVATE_KEY (see .github/deploy/README.md).
+# Until it exists, the deploy job logs a warning and skips instead of failing.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  NEXT_TELEMETRY_DISABLED: "1"
+  SITE_URL: https://ajumiai.com
+  # Namecheap shared hosting (none of these are secret)
+  SSH_HOST: premium329.web-hosting.com
+  SSH_PORT: "21098"
+  SSH_USER: ajumvlyo
+  APP_DIR: /home/ajumvlyo/ajumiai-app
+  NODEVENV_ACTIVATE: /home/ajumvlyo/nodevenv/ajumiai-app/22/bin/activate
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # ESLint already reports problems on main, so it is informational for now.
+      # Remove `continue-on-error` once the lint errors are fixed.
+      - name: Lint (non-blocking)
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+        run: npm run build
+
+      - name: Package release
+        run: |
+          mkdir -p release
+          # Compiled app (without the build cache).
+          tar -czf release/next-build.tgz -C .next --exclude=./cache --exclude=./trace .
+          # Tracked source files only: this skips .git, node_modules and the
+          # server's own runtime data (data/seo.json is gitignored), and
+          # leaves .github out of the server.
+          git ls-files -z | grep -zv '^\.github/' | tar --null -T - -czf release/src.tgz
+          sha256sum package-lock.json | cut -d' ' -f1 > release/lock.sha256
+          cp .next/BUILD_ID release/BUILD_ID
+          ls -lh release
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: release
+          path: release/
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to Namecheap
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Needed for the remote activation script in .github/deploy/.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/deploy
+          sparse-checkout-cone-mode: true
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+
+      - name: Check for deploy key
+        id: key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "::warning title=Deploy skipped::The SSH_PRIVATE_KEY secret is not set. Add it under Settings > Secrets and variables > Actions (see .github/deploy/README.md)."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure SSH
+        if: steps.key.outputs.present == 'true'
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then
+            # Optional: pin the server's host key (output of `ssh-keyscan -p 21098 <host>`).
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            for i in 1 2 3; do
+              ssh-keyscan -p "$SSH_PORT" -T 15 "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null && [ -s ~/.ssh/known_hosts ] && break
+              sleep 5
+            done
+          fi
+          if [ ! -s ~/.ssh/known_hosts ]; then
+            echo "::error title=Cannot reach SSH::No host key from $SSH_HOST:$SSH_PORT. Namecheap may be blocking GitHub runner IPs, or SSH access is switched off in cPanel > Manage Shell."
+            exit 1
+          fi
+          cat > ~/.ssh/config <<EOF
+          Host namecheap
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
+            ConnectTimeout 30
+            ServerAliveInterval 30
+            ServerAliveCountMax 6
+          EOF
+          chmod 600 ~/.ssh/config
+
+      - name: Check SSH login
+        if: steps.key.outputs.present == 'true'
+        run: |
+          ssh namecheap "echo connected as \$(whoami); test -d '$APP_DIR' && echo 'app folder found'"
+
+      - name: Upload source files
+        if: steps.key.outputs.present == 'true'
+        run: |
+          ssh namecheap "mkdir -p '$APP_DIR' && tar xzf - -C '$APP_DIR' --no-same-owner" < release/src.tgz
+
+      - name: Upload build
+        if: steps.key.outputs.present == 'true'
+        run: |
+          ssh namecheap "cd '$APP_DIR' && rm -rf .next.new && mkdir .next.new && tar xzf - -C .next.new --no-same-owner" < release/next-build.tgz
+
+      - name: Activate release and restart
+        if: steps.key.outputs.present == 'true'
+        run: |
+          ssh namecheap bash -s -- "$APP_DIR" "$NODEVENV_ACTIVATE" "$(cat release/lock.sha256)" "$GITHUB_SHA" activate < .github/deploy/remote.sh
+
+      - name: Verify the live site is serving this build
+        id: health
+        if: steps.key.outputs.present == 'true'
+        run: |
+          mkdir -p local-next
+          tar -xzf release/next-build.tgz -C local-next ./static ./BUILD_ID
+          BUILD_ID=$(cat release/BUILD_ID)
+          echo "Expecting build $BUILD_ID at $SITE_URL"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o page.html -w '%{http_code}' --max-time 20 -H 'Cache-Control: no-cache' "$SITE_URL/?deploycheck=$GITHUB_RUN_ID" || true)
+            if [ "$code" = "200" ]; then
+              rc=0
+              python3 .github/deploy/verify_build.py page.html local-next/static || rc=$?
+              if [ "$rc" = "0" ]; then
+                echo "Live site is serving build $BUILD_ID (attempt $i)."
+                exit 0
+              fi
+              if [ "$rc" = "2" ]; then
+                # The page has no hashed assets to compare, so fall back to the build manifest.
+                m=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/_next/static/$BUILD_ID/_buildManifest.js" || true)
+                if [ "$m" = "200" ]; then
+                  echo "Build manifest for $BUILD_ID is live (attempt $i)."
+                  exit 0
+                fi
+              fi
+            fi
+            echo "Attempt $i: HTTP $code, new build not live yet; retrying in 10s..."
+            sleep 10
+          done
+          echo "::error title=Health check failed::$SITE_URL is not serving the new build after 5 minutes."
+          exit 1
+
+      # If the new build never came up healthy, put the previous build back.
+      - name: Roll back
+        if: failure() && steps.health.outcome == 'failure'
+        run: |
+          ssh namecheap bash -s -- "$APP_DIR" "$NODEVENV_ACTIVATE" - "$GITHUB_SHA" rollback < .github/deploy/remote.sh
