@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { planAnswer, UNAVAILABLE_ANSWER, CONTACT_SOURCE } from "@/lib/chatbot/answer";
 import { MAX_ANSWER_TOKENS, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS } from "@/lib/chatbot/config";
-import { localEmbedder } from "@/lib/chatbot/embedder";
+import { embedderForIndex } from "@/lib/chatbot/embedder";
 import { defaultLLMChain } from "@/lib/chatbot/llm";
 import { encodeEvent, type ChatEvent } from "@/lib/chatbot/protocol";
 import { createRetriever, loadChatIndex } from "@/lib/chatbot/retriever";
@@ -11,14 +11,14 @@ import { createRateLimiter, getClientIp } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const rateLimiter = createRateLimiter({ max: RATE_LIMIT_MAX, windowMs: RATE_LIMIT_WINDOW_MS });
+const rateLimiter = createRateLimiter({ name: "chat", max: RATE_LIMIT_MAX, windowMs: RATE_LIMIT_WINDOW_MS });
 
 function jsonError(error: string, status: number) {
   return NextResponse.json({ error }, { status });
 }
 
 export async function POST(req: Request) {
-  if (rateLimiter.isLimited(getClientIp(req))) {
+  if (await rateLimiter.isLimited(getClientIp(req))) {
     return jsonError("You're sending messages too quickly. Please wait a few minutes.", 429);
   }
 
@@ -46,8 +46,10 @@ export async function POST(req: Request) {
 
       try {
         const index = await loadChatIndex();
+        const embedder = embedderForIndex(index.model);
         const plan = await planAnswer(history, {
-          retriever: createRetriever(index, localEmbedder),
+          retriever: createRetriever(index, embedder),
+          minScore: embedder.minScore,
           cache: index.suggested,
         });
 

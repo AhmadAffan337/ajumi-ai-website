@@ -355,7 +355,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const targetPath = `/blog/${slug}`;
-  const seo = getSeoByPath(targetPath) || getSeoById(`blog-${slug}`) || getSeoById("blog");
+  const seo = await getSeoByPath(targetPath) || await getSeoById(`blog-${slug}`) || await getSeoById("blog");
   if (seo) return buildMetadata(seo) as Metadata;
 
   const article = articles[slug];
@@ -376,7 +376,7 @@ export default async function BlogDetailPage({
   if (!article) notFound();
 
   const targetPath = `/blog/${slug}`;
-  const seo = getSeoByPath(targetPath) || getSeoById(`blog-${slug}`);
+  const seo = await getSeoByPath(targetPath) || await getSeoById(`blog-${slug}`);
   const jsonLd = seo ? getJsonLdSchema(seo) : null;
 
   // Find remaining articles for sidebar

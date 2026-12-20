@@ -1390,7 +1390,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const targetPath = `/services/${slug}`;
-  const seo = getSeoByPath(targetPath) || getSeoById(`svc-${slug}`) || getSeoById("services");
+  const seo = await getSeoByPath(targetPath) || await getSeoById(`svc-${slug}`) || await getSeoById("services");
   if (seo) return buildMetadata(seo) as Metadata;
 
   const detail = details[slug];
@@ -1411,7 +1411,7 @@ export default async function ServiceDetailPage({
   if (!detail) notFound();
 
   const targetPath = `/services/${slug}`;
-  const seo = getSeoByPath(targetPath) || getSeoById(`svc-${slug}`);
+  const seo = await getSeoByPath(targetPath) || await getSeoById(`svc-${slug}`);
   const jsonLd = seo ? getJsonLdSchema(seo) : null;
 
   const allSlugs = Object.keys(details);

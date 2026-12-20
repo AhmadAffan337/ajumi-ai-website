@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRateLimiter } from "@/lib/rate-limit";
+import { createMemoryRateLimiter } from "@/lib/rate-limit";
 import { createLLMChain } from "../llm";
 import type { LLMProvider } from "../llm/provider";
 import { readSSE } from "../llm/sse";
@@ -95,9 +95,9 @@ describe("chatRequestSchema", () => {
   });
 });
 
-describe("createRateLimiter", () => {
+describe("createMemoryRateLimiter", () => {
   it("blocks after max hits within the window and resets after it", () => {
-    const limiter = createRateLimiter({ max: 2, windowMs: 1000 });
+    const limiter = createMemoryRateLimiter({ max: 2, windowMs: 1000 });
     expect(limiter.isLimited("ip", 0)).toBe(false);
     expect(limiter.isLimited("ip", 10)).toBe(false);
     expect(limiter.isLimited("ip", 20)).toBe(true);

@@ -21,3 +21,9 @@ export function topK<T extends { vector: readonly number[] }>(
     .sort((a, b) => b.score - a.score)
     .slice(0, k);
 }
+
+/** Scales a vector to length 1. */
+export function normalize(v: readonly number[]): number[] {
+  const length = Math.sqrt(dot(v, v));
+  return length === 0 ? [...v] : v.map((x) => x / length);
+}

@@ -6,13 +6,13 @@ import { ContactForm } from "./ContactForm";
 import { getSeoById, buildMetadata, getJsonLdSchema } from "@/lib/seoStore";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = getSeoById("contact");
+  const seo = await getSeoById("contact");
   if (!seo) return { title: "Contact — Ajumi AI" };
   return buildMetadata(seo) as Metadata;
 }
 
-export default function ContactPage() {
-  const seo = getSeoById("contact");
+export default async function ContactPage() {
+  const seo = await getSeoById("contact");
   const jsonLd = seo ? getJsonLdSchema(seo) : null;
 
   return (

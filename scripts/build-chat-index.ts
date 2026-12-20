@@ -1,19 +1,20 @@
 /**
  * Builds data/chat-index.json: crawls the running site, chunks every page,
- * embeds the chunks locally, and pre-generates answers for the suggested questions.
+ * embeds the chunks, and pre-generates answers for the suggested questions.
  *
  *   npm run build && npm start          # in one terminal (or npm run dev)
  *   npm run chat:index                  # in another; defaults to http://localhost:3000
  *   npm run chat:index -- https://staging.example.com
  *
+ * Embeds with Gemini if GEMINI_API_KEY is set (required for Vercel), otherwise with the local model.
  * Answers for suggested questions are generated only if GROQ_API_KEY or GEMINI_API_KEY is set.
  */
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { planAnswer } from "@/lib/chatbot/answer";
 import { chunkPage, embeddingInput, type TextChunk } from "@/lib/chatbot/chunker";
-import { EMBEDDING_MODEL, MAX_ANSWER_TOKENS } from "@/lib/chatbot/config";
-import { localEmbedder } from "@/lib/chatbot/embedder";
+import { MAX_ANSWER_TOKENS } from "@/lib/chatbot/config";
+import { preferredEmbedder } from "@/lib/chatbot/embedder";
 import { extractPage, toSitePath } from "@/lib/chatbot/extract";
 import { defaultLLMChain } from "@/lib/chatbot/llm";
 import { toPlainText } from "@/lib/chatbot/protocol";
@@ -21,17 +22,18 @@ import { createRetriever, INDEX_PATH } from "@/lib/chatbot/retriever";
 import { structuredSections } from "@/lib/chatbot/structured-content";
 import { SUGGESTED_QUESTIONS } from "@/lib/chatbot/suggested-questions";
 import type { Chunk, ChatIndex, SuggestedAnswer } from "@/lib/chatbot/types";
+import { patientEmbedder, retryWhenRateLimited } from "./rate-limit-retry";
 
 const MAX_PAGES = 200;
 const EMBED_BATCH = 32;
-const RATE_LIMIT_RETRIES = 4;
-const RATE_LIMIT_WAIT_MS = 20_000;
 
 try {
   process.loadEnvFile(".env");
 } catch {
   // no .env file: fine, keys may come from the environment
 }
+
+const embedder = patientEmbedder(preferredEmbedder());
 
 async function sitemapPaths(origin: string): Promise<string[]> {
   try {
@@ -103,7 +105,7 @@ async function embedAll(chunks: TextChunk[]): Promise<Chunk[]> {
   const out: Chunk[] = [];
   for (let i = 0; i < chunks.length; i += EMBED_BATCH) {
     const batch = chunks.slice(i, i + EMBED_BATCH);
-    const vectors = await localEmbedder.embed(batch.map(embeddingInput), "passage");
+    const vectors = await embedder.embed(batch.map(embeddingInput), "passage");
     batch.forEach((chunk, j) => {
       const id = createHash("sha1").update(`${chunk.url}\n${chunk.text}`).digest("hex").slice(0, 12);
       // 5 decimals keeps the file small with no measurable effect on ranking.
@@ -120,35 +122,29 @@ async function precomputeSuggested(chunks: Chunk[]): Promise<SuggestedAnswer[]> 
     console.warn("  No GROQ_API_KEY / GEMINI_API_KEY set: suggested questions will be answered live instead.");
     return [];
   }
-  const retriever = createRetriever({ model: EMBEDDING_MODEL, chunks }, localEmbedder);
+  const retriever = createRetriever({ model: embedder.model, chunks }, embedder);
   const results: SuggestedAnswer[] = [];
   for (const question of SUGGESTED_QUESTIONS) {
-    const plan = await planAnswer([{ role: "user", content: question }], { retriever });
+    const plan = await planAnswer([{ role: "user", content: question }], {
+      retriever,
+      minScore: embedder.minScore,
+    });
     if (plan.kind !== "llm") {
       console.warn(`  ✗ "${question}": no relevant content found; it will be answered live.`);
       continue;
     }
-    // Free tiers limit tokens per minute, so wait and retry instead of skipping the question.
-    for (let attempt = 1; attempt <= RATE_LIMIT_RETRIES; attempt++) {
-      try {
+    try {
+      const { answer, provider } = await retryWhenRateLimited(`"${question}"`, async () => {
         const { provider, text } = await defaultLLMChain.stream(plan.messages, { maxTokens: MAX_ANSWER_TOKENS });
-        let answer = "";
-        for await (const part of text) answer += part;
-        answer = toPlainText(answer).trim();
-        if (!answer) throw new Error("empty answer");
-        results.push({ question, answer, sources: plan.sources });
-        console.log(`  ✓ "${question}" (${provider})`);
-        break;
-      } catch (err) {
-        const message = err instanceof Error ? err.message : String(err);
-        if (attempt < RATE_LIMIT_RETRIES && /\b429\b|rate limit/i.test(message)) {
-          console.warn(`  … "${question}": rate limited, retrying in ${RATE_LIMIT_WAIT_MS / 1000}s`);
-          await new Promise((r) => setTimeout(r, RATE_LIMIT_WAIT_MS));
-          continue;
-        }
-        console.warn(`  ✗ "${question}": ${message.slice(0, 200)}`);
-        break;
-      }
+        let raw = "";
+        for await (const part of text) raw += part;
+        return { answer: toPlainText(raw).trim(), provider };
+      });
+      if (!answer) throw new Error("empty answer");
+      results.push({ question, answer, sources: plan.sources });
+      console.log(`  ✓ "${question}" (${provider})`);
+    } catch (err) {
+      console.warn(`  ✗ "${question}": ${(err instanceof Error ? err.message : String(err)).slice(0, 200)}`);
     }
   }
   return results;
@@ -164,7 +160,7 @@ async function main() {
   // Shared sections (CTA banners, pricing blocks) appear on many pages; specific pages win over the homepage.
   pages.sort((a, b) => (a.url === "/" ? 1 : 0) - (b.url === "/" ? 1 : 0));
   const textChunks = dedupe(pages.flatMap((p) => chunkPage(p)));
-  console.log(`Chunked ${pages.length} pages into ${textChunks.length} chunks. Embedding ...`);
+  console.log(`Chunked ${pages.length} pages into ${textChunks.length} chunks. Embedding with ${embedder.model} ...`);
   const chunks = await embedAll(textChunks);
 
   console.log("Generating answers for suggested questions ...");
@@ -172,7 +168,7 @@ async function main() {
 
   const index: ChatIndex = {
     version: 1,
-    model: EMBEDDING_MODEL,
+    model: embedder.model,
     builtAt: new Date().toISOString(),
     chunks,
     suggested,

@@ -1,4 +1,4 @@
-import { CANDIDATE_K, CONCEPT_BOOST, CONTACT_PATH, MAX_SOURCES, MIN_SCORE, TOP_K } from "./config";
+import { CANDIDATE_K, CONCEPT_BOOST, CONTACT_PATH, MAX_SOURCES, TOP_K } from "./config";
 import type { LLMMessage } from "./llm/provider";
 import { buildMessages, retrievalQuery } from "./prompt";
 import type { ChatMessage, Source } from "./protocol";
@@ -38,7 +38,7 @@ export function toSources(chunks: RetrievedChunk[]): Source[] {
 
 /**
  * Re-rank candidates: chunks from pages that answer a recognised concept (e.g. /pricing for
- * "what do you charge?") get a small boost. Scores used for the MIN_SCORE check stay unboosted.
+ * "what do you charge?") get a small boost. Scores used for the minScore check stay unboosted.
  */
 export function rerank(chunks: RetrievedChunk[], concepts: Concept[], k = TOP_K): RetrievedChunk[] {
   const boostFor = new Map<string, number>();
@@ -60,7 +60,7 @@ export function findCachedAnswer(question: string, cache: SuggestedAnswer[]): Su
  * if we recognise its topics, rephrased in the site's vocabulary; then re-ranks by concept.
  * Shared with scripts/eval-chat-retrieval.ts so the eval measures exactly what visitors get.
  */
-export async function retrieveRelevant(history: ChatMessage[], retriever: Retriever, minScore = MIN_SCORE) {
+export async function retrieveRelevant(history: ChatMessage[], retriever: Retriever, minScore: number) {
   const query = retrievalQuery(history);
   const concepts = detectConcepts(query);
   const expanded = expandQuery(query, concepts);
@@ -78,9 +78,8 @@ export async function retrieveRelevant(history: ChatMessage[], retriever: Retrie
 /** Decides how to answer, without calling the LLM. Pure apart from retrieval, so it is easy to test. */
 export async function planAnswer(
   history: ChatMessage[],
-  deps: { retriever: Retriever; cache?: SuggestedAnswer[]; minScore?: number }
+  deps: { retriever: Retriever; minScore: number; cache?: SuggestedAnswer[] }
 ): Promise<AnswerPlan> {
-  const minScore = deps.minScore ?? MIN_SCORE;
   const last = history[history.length - 1];
 
   // Cached answers only make sense as the opening question; later on, context matters.
@@ -93,7 +92,7 @@ export async function planAnswer(
   const smallTalk = smallTalkReply(last.content);
   if (smallTalk) return { kind: "cached", text: smallTalk, sources: [] };
 
-  const { relevant, topScore, concepts } = await retrieveRelevant(history, deps.retriever, minScore);
+  const { relevant, topScore, concepts } = await retrieveRelevant(history, deps.retriever, deps.minScore);
 
   if (relevant.length === 0) {
     return { kind: "not_found", text: NOT_FOUND_ANSWER, sources: [CONTACT_SOURCE], topScore };

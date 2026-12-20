@@ -34,7 +34,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const seo = getSeoById(`industry-${slug}`);
+  const seo = await getSeoById(`industry-${slug}`);
   if (seo) return buildMetadata(seo) as Metadata;
   const ind = getIndustry(slug);
   return { title: ind ? `${ind.name} Marketing Across the Globe — Ajumi AI` : "Industries — Ajumi AI" };

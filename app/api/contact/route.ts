@@ -9,9 +9,9 @@ const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL;
 
 const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 
-/* ---------- Rate limiting (in-memory, per server instance) ---------- */
+/* ---------- Rate limiting ---------- */
 
-const rateLimiter = createRateLimiter({ max: 5, windowMs: 10 * 60 * 1000 });
+const rateLimiter = createRateLimiter({ name: "contact", max: 5, windowMs: 10 * 60 * 1000 });
 
 /* ---------- Email formatting ---------- */
 
@@ -84,7 +84,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  if (rateLimiter.isLimited(getClientIp(req))) {
+  if (await rateLimiter.isLimited(getClientIp(req))) {
     return NextResponse.json(
       { ok: false, error: "Too many submissions. Please try again in a few minutes." },
       { status: 429 }

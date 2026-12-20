@@ -5,13 +5,13 @@ import { ServicesGrid } from "./ServicesGrid";
 import { getSeoById, buildMetadata, getJsonLdSchema } from "@/lib/seoStore";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = getSeoById("services");
+  const seo = await getSeoById("services");
   if (!seo) return { title: "Services — Ajumi AI" };
   return buildMetadata(seo) as Metadata;
 }
 
-export default function ServicesPage() {
-  const seo = getSeoById("services");
+export default async function ServicesPage() {
+  const seo = await getSeoById("services");
   const jsonLd = seo ? getJsonLdSchema(seo) : null;
 
   return (

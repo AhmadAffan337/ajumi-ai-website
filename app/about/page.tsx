@@ -5,13 +5,13 @@ import { CTABanner } from "@/components/CTABanner";
 import { getSeoById, buildMetadata, getJsonLdSchema } from "@/lib/seoStore";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = getSeoById("about");
+  const seo = await getSeoById("about");
   if (!seo) return { title: "About — Ajumi AI" };
   return buildMetadata(seo) as Metadata;
 }
 
-export default function AboutPage() {
-  const seo = getSeoById("about");
+export default async function AboutPage() {
+  const seo = await getSeoById("about");
   const jsonLd = seo ? getJsonLdSchema(seo) : null;
 
   return (

@@ -4,13 +4,13 @@ import { BlogGrid } from "./BlogGrid";
 import { getSeoById, buildMetadata, getJsonLdSchema } from "@/lib/seoStore";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = getSeoById("blog");
+  const seo = await getSeoById("blog");
   if (!seo) return { title: "Blog — Ajumi AI" };
   return buildMetadata(seo) as Metadata;
 }
 
-export default function BlogPage() {
-  const seo = getSeoById("blog");
+export default async function BlogPage() {
+  const seo = await getSeoById("blog");
   const jsonLd = seo ? getJsonLdSchema(seo) : null;
 
   return (

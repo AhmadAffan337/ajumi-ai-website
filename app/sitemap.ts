@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
 import { getAllSeoData } from "@/lib/seoStore";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const allSeo = getAllSeoData();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const allSeo = await getAllSeoData();
   const baseUrl = "https://ajumiai.com";
 
   if (!allSeo || allSeo.length === 0) {

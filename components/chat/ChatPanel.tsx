@@ -124,11 +124,15 @@ export default function ChatPanel({ open, onClose, queued, onBusyChange }: ChatP
   );
 
   // Send questions submitted from the launcher bar. The id guard means each one goes out exactly once,
-  // even though this effect re-runs whenever `send` changes (and twice on mount under StrictMode).
+  // even though this effect re-runs whenever `send` changes. Sending waits for a timer so that
+  // StrictMode's mount/unmount/mount in development cancels the timer, not a request already in flight.
   useEffect(() => {
     if (!queued || handledIdRef.current === queued.id) return;
-    handledIdRef.current = queued.id;
-    send(queued.text);
+    const timer = window.setTimeout(() => {
+      handledIdRef.current = queued.id;
+      send(queued.text);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [queued, send]);
 
   const showSuggestions = !messages.some((m) => m.role === "user");

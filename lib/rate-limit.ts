@@ -1,8 +1,34 @@
+import { getRedis } from "./redis";
+
+type Limits = { max: number; windowMs: number };
+
 /**
- * Sliding-window rate limiter, in memory per server process.
- * If the site ever runs on several instances, swap this for a shared store (e.g. Upstash Redis).
+ * Limits hits per key. Counts live in Redis when it is configured, so the limit holds across all
+ * server instances (on Vercel there are many). Without Redis, or if it fails, each instance counts alone.
  */
-export function createRateLimiter({ max, windowMs, maxKeys = 5000 }: { max: number; windowMs: number; maxKeys?: number }) {
+export function createRateLimiter({ name, max, windowMs }: Limits & { name: string }) {
+  const memory = createMemoryRateLimiter({ max, windowMs });
+
+  return {
+    /** Records a hit for `key` and returns true if it is over the limit. */
+    async isLimited(key: string): Promise<boolean> {
+      const redis = getRedis();
+      if (!redis) return memory.isLimited(key);
+      try {
+        // Fixed windows: two commands per hit, which keeps us well inside the free plan.
+        const redisKey = `ratelimit:${name}:${key}:${Math.floor(Date.now() / windowMs)}`;
+        const [count] = await redis.pipeline().incr(redisKey).pexpire(redisKey, windowMs).exec<[number, number]>();
+        return count > max;
+      } catch (err) {
+        console.error("[rate-limit] Redis failed, counting in memory:", err instanceof Error ? err.message : err);
+        return memory.isLimited(key);
+      }
+    },
+  };
+}
+
+/** Sliding window, in memory, per server process. */
+export function createMemoryRateLimiter({ max, windowMs, maxKeys = 5000 }: Limits & { maxKeys?: number }) {
   const hits = new Map<string, number[]>();
 
   return {

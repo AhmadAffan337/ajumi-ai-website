@@ -26,6 +26,7 @@ describe("planAnswer", () => {
     const plan = await planAnswer(ask("what services do you offer"), {
       retriever,
       cache: [{ question: "What services do you offer?", answer: "SEO and ads.", sources: [] }],
+      minScore: 0.35,
     });
     expect(plan).toMatchObject({ kind: "cached", text: "SEO and ads." });
     expect(retriever.retrieve).not.toHaveBeenCalled();

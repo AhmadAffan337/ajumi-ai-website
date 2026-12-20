@@ -93,7 +93,7 @@ describe("smallTalkReply", () => {
 describe("planAnswer with query understanding", () => {
   it("answers small talk without retrieving", async () => {
     const retriever: Retriever = { retrieve: vi.fn(async () => []) };
-    const plan = await planAnswer([{ role: "user", content: "Hello" }], { retriever });
+    const plan = await planAnswer([{ role: "user", content: "Hello" }], { retriever, minScore: 0.5 });
     expect(plan.kind).toBe("cached");
     expect(retriever.retrieve).not.toHaveBeenCalled();
   });

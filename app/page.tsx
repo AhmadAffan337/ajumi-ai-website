@@ -18,13 +18,13 @@ import { Footer } from "@/components/Footer";
 import { getSeoById, buildMetadata, getJsonLdSchema } from "@/lib/seoStore";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = getSeoById("home");
+  const seo = await getSeoById("home");
   if (!seo) return { title: "Ajumi AI — Digital Marketing Agency" };
   return buildMetadata(seo) as Metadata;
 }
 
-export default function Home() {
-  const seo = getSeoById("home");
+export default async function Home() {
+  const seo = await getSeoById("home");
   const jsonLd = seo ? getJsonLdSchema(seo) : null;
 
   return (

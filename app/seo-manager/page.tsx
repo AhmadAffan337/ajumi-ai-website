@@ -564,10 +564,11 @@ export default function SEOManagerPage() {
         setToast(`Saved to server: "${updated.label}"`);
         router.refresh();
       } else {
-        setToast(`Saved locally (Error writing to server)`);
+        const { error } = await res.json().catch(() => ({ error: null }));
+        setToast(`Not saved: ${error || "the server had a problem."}`);
       }
     } catch {
-      setToast(`Saved: "${updated.label}"`);
+      setToast("Not saved: couldn't reach the server.");
     }
 
     setTimeout(() => setToast(null), 3000);

@@ -7,13 +7,13 @@ import { getSeoById, buildMetadata, getJsonLdSchema } from "@/lib/seoStore";
 import { IndustriesExplorer } from "./IndustriesExplorer";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = getSeoById("industries");
+  const seo = await getSeoById("industries");
   if (!seo) return { title: "Industries We Serve — Ajumi AI" };
   return buildMetadata(seo) as Metadata;
 }
 
-export default function IndustriesPage() {
-  const seo = getSeoById("industries");
+export default async function IndustriesPage() {
+  const seo = await getSeoById("industries");
   const jsonLd = seo ? getJsonLdSchema(seo) : null;
 
   return (
